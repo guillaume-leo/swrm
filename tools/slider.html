@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>slider.js preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 16px; background: #2b2b2b; color: #ddd; font: 13px -apple-system, Arial, sans-serif; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 12px; }
+  .controls label { display: flex; gap: 6px; align-items: center; }
+  input[type=number] { width: 60px; }
+  input[type=text] { width: 90px; }
+  button { padding: 3px 10px; }
+  #box { display: block; border: 1px solid #555; }
+  #log { margin-top: 12px; white-space: pre; font: 11px Menlo, monospace; color: #aaa; max-height: 260px; overflow: auto; background: #1e1e1e; padding: 8px; }
+  .note { color: #888; font-size: 12px; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="note">Preview of <code>code/slider.js</code> outside Max: <code>mgraphics</code> is emulated with Canvas 2D, Max globals are stubbed. Reload the page after editing the script. Click / drag to set, shift + drag for fine, double-click to type a value (enter or click outside validates, escape cancels), ctrl + click to toggle the selection, then r for a random value. URL params set the attributes on load, e.g. <code>?min=-1&amp;max=1&amp;bipolar=1&amp;label=drag</code>.</div>
+<div class="controls">
+  <label>@min <input id="min" type="number" step="any" value="0"></label>
+  <label>@max <input id="max" type="number" step="any" value="1"></label>
+  <label>@bipolar <input id="bipolar" type="checkbox"></label>
+  <label>@label <input id="label" type="text" value="null"></label>
+  <label>@selected <input id="selected" type="checkbox"></label>
+  <label>value <input id="val" type="number" step="any" value="0.5"></label>
+  <button id="send">float</button>
+  <button id="set">set</button>
+  <button id="bang">bang</button>
+  <label>box <input id="bw" type="number" value="160"> × <input id="bh" type="number" value="16"></label>
+</div>
+<canvas id="box"></canvas>
+<div id="log"></div>
+
+<script>
+// ---------- Max globals ----------
+const logEl = document.getElementById('log');
+function log(s) { logEl.textContent += s; logEl.scrollTop = logEl.scrollHeight; }
+function post(...a) { log(a.join(' ')); }
+function outlet(n, ...a) { log('outlet ' + n + ': ' + a.join(' ') + '\n'); }
+function declareattribute(name, getter, setter, embed) {}
+function notifyclients() {}
+
+// this.patcher / this.box: keeps the helper objects the script adds, logs them
+const helperObjs = [];
+var box = { rect: [100, 100, 260, 122] };
+var patcher = {
+  newdefault(x, y, ...args) {
+    const obj = { cls: args.join(' '), hidden: 0, varname: '', message(...m) { log('  ' + this.cls + ' <- ' + m.join(' ') + '\n'); } };
+    helperObjs.push(obj);
+    log('patcher: + [' + obj.cls + ']\n');
+    return obj;
+  },
+  connect(a, ao, b, bi) { log('patcher: [' + a.cls + '] -> [' + (b === box ? 'v8ui slider.js' : b.cls) + ']\n'); },
+  firstobject: null,   // a fresh patch: no stale helper
+  remove(obj) { helperObjs.splice(helperObjs.indexOf(obj), 1); log('patcher: - [' + obj.cls + ']\n'); },
+};
+const hasHelper = (cls) => helperObjs.some((o) => o.cls === cls);
+
+// ---------- mgraphics -> Canvas 2D ----------
+const canvas = document.getElementById('box');
+const ctx = canvas.getContext('2d');
+let boxW = 160, boxH = 16, pending = false;
+let font = 'Arial', fontSize = 10, cx = 0, cy = 0;
+
+// Max full font names ("Fira Code Medium") -> CSS family + weight
+const WEIGHTS = { Thin: 100, Light: 300, Regular: 400, Medium: 500, SemiBold: 600, Bold: 700 };
+function applyFont() {
+  const m = font.match(/^(.*?)\s+(Thin|Light|Regular|Medium|SemiBold|Bold)$/);
+  const family = m ? m[1] : font, weight = m ? WEIGHTS[m[2]] : 400;
+  ctx.font = `${weight} ${fontSize}px "${family}"`;
+}
+
+const mgraphics = {
+  relative_coords: 0, autofill: 0,
+  init() {},
+  get size() { return [boxW, boxH]; },
+  set_source_rgba(r, g, b, a) {
+    const c = `rgba(${Math.round(r * 255)},${Math.round(g * 255)},${Math.round(b * 255)},${a === undefined ? 1 : a})`;
+    ctx.fillStyle = c; ctx.strokeStyle = c;
+  },
+  rectangle(x, y, w, h) { ctx.rect(x, y, w, h); },
+  move_to(x, y) { cx = x; cy = y; ctx.moveTo(x, y); },
+  line_to(x, y) { cx = x; cy = y; ctx.lineTo(x, y); },
+  fill() { ctx.fill(); ctx.beginPath(); },
+  stroke() { ctx.stroke(); ctx.beginPath(); },
+  set_line_width(w) { ctx.lineWidth = w; },
+  select_font_face(f) { font = f; applyFont(); },
+  set_font_size(s) { fontSize = s; applyFont(); },
+  text_measure(t) { return [ctx.measureText(t).width, fontSize]; },
+  show_text(t) { ctx.fillText(t, cx, cy); cx += ctx.measureText(t).width; ctx.beginPath(); },
+  redraw() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => { pending = false; draw(); });
+  },
+};
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.style.width = boxW + 'px'; canvas.style.height = boxH + 'px';
+  canvas.width = boxW * dpr; canvas.height = boxH * dpr;
+}
+
+function draw() {
+  const dpr = window.devicePixelRatio || 1;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.textBaseline = 'alphabetic';
+  ctx.beginPath();
+  paint();
+}
+</script>
+
+<!-- the real script, unmodified -->
+<script src="../code/slider.js"></script>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+// box attributes (@min ... in the box), applied after the script loads, as in Max
+const q = new URLSearchParams(location.search);
+for (const k of ['min', 'max', 'label']) if (q.has(k)) $(k).value = q.get(k);
+if (q.has('bipolar')) $('bipolar').checked = q.get('bipolar') !== '0';
+if (q.has('w')) $('bw').value = q.get('w');
+if (q.has('h')) $('bh').value = q.get('h');
+boxW = Number($('bw').value); boxH = Number($('bh').value);
+
+setattr_min(Number($('min').value));
+setattr_max(Number($('max').value));
+setattr_bipolar($('bipolar').checked ? 1 : 0);
+setattr_label(...$('label').value.split(' '));
+
+resize();
+loadbang();
+if (q.has('v')) set(Number(q.get('v')));
+draw();
+// redraw once the web fonts are in
+document.fonts.load('500 10px "Fira Code"').then(() => mgraphics.redraw());
+
+// mouse -> onclick / ondrag / ondblclick (Max coordinates: box-relative pixels)
+let down = false;
+function pos(e) { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+// Max modifiers: button, mod1 (cmd), shift, capslock, option, mod2 (ctrl on Mac)
+const mods = (e) => [e.metaKey ? 1 : 0, e.shiftKey ? 1 : 0, 0, e.altKey ? 1 : 0, e.ctrlKey ? 1 : 0];
+canvas.addEventListener('mousedown', (e) => { down = true; onclick(...pos(e), 1, ...mods(e)); });
+window.addEventListener('mousemove', (e) => { if (down) ondrag(...pos(e), 1, ...mods(e)); });
+window.addEventListener('mouseup', (e) => { if (down) { down = false; ondrag(...pos(e), 0, ...mods(e)); } });
+canvas.addEventListener('contextmenu', (e) => e.preventDefault());   // ctrl + click on Mac
+canvas.addEventListener('dblclick', (e) => ondblclick(...pos(e)));
+// onidle / onidleout: mouse over the box, no button
+canvas.addEventListener('mousemove', (e) => { if (!down) onidle(...pos(e)); });
+canvas.addEventListener('mouseleave', () => onidleout());
+// [key] -> [prepend key_in]: ASCII codes, as Max's key object
+window.addEventListener('keydown', (e) => {
+  if (!hasHelper('key') || e.target.tagName === 'INPUT') return;
+  const named = { Enter: 13, Escape: 27, Backspace: 8, Delete: 127 };
+  const code = named[e.key] !== undefined ? named[e.key] : (e.key.length === 1 ? e.key.charCodeAt(0) : null);
+  if (code === null) return;
+  e.preventDefault();
+  key_in(code);
+});
+// [mousestate] -> [prepend edit_mouse]: every mouse down, anywhere in the window
+window.addEventListener('mousedown', () => { if (hasHelper('mousestate')) edit_mouse(1); }, true);
+
+$('min').onchange = (e) => setattr_min(Number(e.target.value));
+$('max').onchange = (e) => setattr_max(Number(e.target.value));
+$('bipolar').onchange = (e) => setattr_bipolar(e.target.checked ? 1 : 0);
+$('selected').onchange = (e) => setattr_selected(e.target.checked ? 1 : 0);
+// keep the checkbox in sync with ctrl + click
+const outlet0 = outlet;
+outlet = (n, ...a) => { if (n === 1) $('selected').checked = !!a[1]; outlet0(n, ...a); };
+$('label').onchange = (e) => setattr_label(...(e.target.value ? e.target.value.split(' ') : []));
+$('send').onclick = () => msg_float(Number($('val').value));
+$('set').onclick = () => set(Number($('val').value));
+$('bang').onclick = () => bang();
+function onBox() { boxW = Number($('bw').value); boxH = Number($('bh').value); resize(); onresize(boxW, boxH); }
+$('bw').onchange = onBox; $('bh').onchange = onBox;
+</script>
+</body>
+</html>
