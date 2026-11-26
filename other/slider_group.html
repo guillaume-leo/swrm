@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>slider_group.js preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 16px; background: #2b2b2b; color: #ddd; font: 13px -apple-system, Arial, sans-serif; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 12px; }
+  .controls label { display: flex; gap: 6px; align-items: center; }
+  input[type=number] { width: 60px; }
+  button { padding: 3px 10px; }
+  #box { display: block; border: 1px solid #555; }
+  #dict { white-space: pre; font: 11px Menlo, monospace; color: #aaa; background: #1e1e1e; padding: 8px; margin-bottom: 12px; }
+  #log { margin-top: 12px; white-space: pre; font: 11px Menlo, monospace; color: #aaa; max-height: 260px; overflow: auto; background: #1e1e1e; padding: 8px; }
+  .note { color: #888; font-size: 12px; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="note">Preview of <code>code/slider_group.js</code> outside Max: <code>mgraphics</code>, <code>Dict</code> and the patcher are emulated, the dict below is a mock. Reload the page after editing the script. Click / drag, shift + drag (fine), double-click (type), ctrl + click (select) then r (random). <code>?group=fx</code> sets the group on load.</div>
+<div id="dict"></div>
+<div class="controls">
+  <label>@group <select id="group"><option value="sim">sim</option><option value="fx">fx</option><option value="">(all)</option></select></label>
+  <label>width <input id="bw" type="number" value="160"></label>
+  <button id="refresh">refresh</button>
+  <button id="recall">pattr recall (random preset)</button>
+</div>
+<canvas id="box"></canvas>
+<div id="log"></div>
+
+<script>
+// ---------- mock dict ----------
+const MOCK_DICTS = {
+  sliders: {
+    mutation:    { group: 'sim', min: 0,  max: 2,  bipolar: 0, label: 'mutation' },
+    sensor_gain: { group: 'sim', min: 0,  max: 50 },
+    drag:        { group: 'fx',  min: -1, max: 1,  bipolar: 1 },
+  },
+};
+document.getElementById('dict').textContent = 'dict sliders = ' + JSON.stringify(MOCK_DICTS.sliders, null, 2);
+
+// ---------- Max globals ----------
+const logEl = document.getElementById('log');
+function log(s) { logEl.textContent += s; logEl.scrollTop = logEl.scrollHeight; }
+function post(...a) { log(a.join(' ')); }
+function outlet(n, ...a) { log('outlet ' + n + ': ' + a.join(' ') + '\n'); }
+function declareattribute() {}
+function notifyclients() {}
+function Dict(name) { this.name = name; this.stringify = () => JSON.stringify(MOCK_DICTS[name] || {}); }
+
+// this.patcher / this.box: objects the script adds (pattrs, keyboard helpers)
+const objs = [];
+var box = { rect: [100, 100, 260, 150], cls: 'v8ui slider_group.js' };
+function makeObj(args) {
+  const o = {
+    cls: args.join(' '), args, hidden: 0, value: undefined,
+    varname: args[0] === 'pattr' ? args[1] : '',   // a pattr's scripting name is its name
+    message(...m) {
+      if (args[0] === 'pattr' && m[0] === 'set') { o.value = m[1]; return; }
+      log('  [' + o.cls + '] <- ' + m.join(' ') + '\n');
+    },
+    get nextobject() { return objs[objs.indexOf(o) + 1] || null; },
+  };
+  return o;
+}
+var patcher = {
+  newdefault(x, y, ...args) { const o = makeObj(args); objs.push(o); log('patcher: + [' + o.cls + ']\n'); return o; },
+  connect(a, ao, b, bi) {},
+  remove(o) { objs.splice(objs.indexOf(o), 1); log('patcher: - [' + o.cls + ']\n'); },
+  getnamed(n) { return objs.find((o) => o.varname === n) || null; },
+  get firstobject() { return objs[0] || null; },
+};
+const hasObj = (cls) => objs.some((o) => o.cls === cls);
+
+// ---------- mgraphics -> Canvas 2D ----------
+const canvas = document.getElementById('box');
+const ctx = canvas.getContext('2d');
+let boxW = 160, boxH = 16, pending = false;
+let font = 'Arial', fontSize = 10, cx = 0, cy = 0;
+
+// Max full font names ("Fira Code Medium") -> CSS family + weight
+const WEIGHTS = { Thin: 100, Light: 300, Regular: 400, Medium: 500, SemiBold: 600, Bold: 700 };
+function applyFont() {
+  const m = font.match(/^(.*?)\s+(Thin|Light|Regular|Medium|SemiBold|Bold)$/);
+  const family = m ? m[1] : font, weight = m ? WEIGHTS[m[2]] : 400;
+  ctx.font = `${weight} ${fontSize}px "${family}"`;
+}
+
+const mgraphics = {
+  relative_coords: 0, autofill: 0,
+  init() {},
+  get size() { return [boxW, boxH]; },
+  set_source_rgba(r, g, b, a) {
+    const c = `rgba(${Math.round(r * 255)},${Math.round(g * 255)},${Math.round(b * 255)},${a === undefined ? 1 : a})`;
+    ctx.fillStyle = c; ctx.strokeStyle = c;
+  },
+  rectangle(x, y, w, h) { ctx.rect(x, y, w, h); },
+  move_to(x, y) { cx = x; cy = y; ctx.moveTo(x, y); },
+  line_to(x, y) { cx = x; cy = y; ctx.lineTo(x, y); },
+  fill() { ctx.fill(); ctx.beginPath(); },
+  stroke() { ctx.stroke(); ctx.beginPath(); },
+  set_line_width(w) { ctx.lineWidth = w; },
+  select_font_face(f) { font = f; applyFont(); },
+  set_font_size(s) { fontSize = s; applyFont(); },
+  text_measure(t) { return [ctx.measureText(t).width, fontSize]; },
+  show_text(t) { ctx.fillText(t, cx, cy); cx += ctx.measureText(t).width; ctx.beginPath(); },
+  redraw() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => { pending = false; draw(); });
+  },
+};
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.style.width = boxW + 'px'; canvas.style.height = boxH + 'px';
+  canvas.width = boxW * dpr; canvas.height = boxH * dpr;
+}
+
+// The box is sized to its rows (in Max, size the box by hand)
+function fitBox() {
+  const n = Math.max(1, panel.sliders.length);
+  boxH = n * ROW_H + (n - 1) * GAP;
+  resize();
+}
+
+function draw() {
+  const dpr = window.devicePixelRatio || 1;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.textBaseline = 'alphabetic';
+  ctx.beginPath();
+  paint();
+}
+</script>
+
+<!-- require("slider_core.js"): the module is loaded as a plain script, its module.exports kept -->
+<script>
+var module = { exports: {} };
+const MODULES = {};
+function require(name) { return MODULES[name]; }
+</script>
+<script src="../code/slider_core.js"></script>
+<script>MODULES['slider_core.js'] = module.exports;</script>
+
+<!-- the real script, unmodified -->
+<script src="../code/slider_group.js"></script>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+// box attributes, applied after the script loads, as in Max
+const q = new URLSearchParams(location.search);
+if (q.has('group')) $('group').value = q.get('group');
+if (q.has('w')) $('bw').value = q.get('w');
+boxW = Number($('bw').value);
+setattr_dict('sliders');
+setattr_group($('group').value);
+
+loadbang();
+fitBox();
+draw();
+document.fonts.load('500 10px "Fira Code"').then(() => mgraphics.redraw());
+
+// mouse -> onclick / ondrag / ondblclick (Max coordinates: box-relative pixels)
+let down = false;
+function pos(e) { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+// Max modifiers: button, mod1 (cmd), shift, capslock, option, mod2 (ctrl on Mac)
+const mods = (e) => [e.metaKey ? 1 : 0, e.shiftKey ? 1 : 0, 0, e.altKey ? 1 : 0, e.ctrlKey ? 1 : 0];
+canvas.addEventListener('mousedown', (e) => { down = true; onclick(...pos(e), 1, ...mods(e)); });
+window.addEventListener('mousemove', (e) => { if (down) ondrag(...pos(e), 1, ...mods(e)); });
+window.addEventListener('mouseup', (e) => { if (down) { down = false; ondrag(...pos(e), 0, ...mods(e)); } });
+canvas.addEventListener('contextmenu', (e) => e.preventDefault());   // ctrl + click on Mac
+canvas.addEventListener('dblclick', (e) => ondblclick(...pos(e)));
+canvas.addEventListener('mousemove', (e) => { if (!down) onidle(...pos(e)); });
+canvas.addEventListener('mouseleave', () => onidleout());
+// [key] -> [prepend key_in]: ASCII codes, as Max's key object
+window.addEventListener('keydown', (e) => {
+  if (!hasObj('key') || e.target.tagName === 'INPUT') return;
+  const named = { Enter: 13, Escape: 27, Backspace: 8, Delete: 127 };
+  const code = named[e.key] !== undefined ? named[e.key] : (e.key.length === 1 ? e.key.charCodeAt(0) : null);
+  if (code === null) return;
+  e.preventDefault();
+  key_in(code);
+});
+// [mousestate] -> [prepend edit_mouse]: every mouse down, anywhere in the window
+window.addEventListener('mousedown', () => { if (hasObj('mousestate')) edit_mouse(1); }, true);
+
+$('group').onchange = (e) => { setattr_group(e.target.value); fitBox(); draw(); };
+$('bw').onchange = (e) => { boxW = Number(e.target.value); resize(); onresize(boxW, boxH); };
+$('refresh').onclick = () => { refresh(); fitBox(); draw(); };
+// pattrstorage recall: every pattr outputs a value -> [prepend pattr_in <name>] -> v8ui
+$('recall').onclick = () => {
+  log('-- recall\n');
+  for (const o of objs.filter((o) => o.args[0] === 'pattr')) {
+    const d = MOCK_DICTS.sliders[o.args[1]];
+    const lo = d.min ?? 0, hi = d.max ?? 1;
+    o.value = lo + Math.random() * (hi - lo);
+    pattr_in(o.args[1], o.value);
+  }
+};
+</script>
+</body>
+</html>

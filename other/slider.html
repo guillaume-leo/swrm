@@ -114,6 +114,15 @@ function draw() {
 }
 </script>
 
+<!-- require("slider_core.js"): the module is loaded as a plain script, its module.exports kept -->
+<script>
+var module = { exports: {} };
+const MODULES = {};
+function require(name) { return MODULES[name]; }
+</script>
+<script src="../code/slider_core.js"></script>
+<script>MODULES['slider_core.js'] = module.exports;</script>
+
 <!-- the real script, unmodified -->
 <script src="../code/slider.js"></script>
 
