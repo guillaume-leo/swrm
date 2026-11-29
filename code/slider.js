@@ -1,22 +1,27 @@
-// slider.js — one slider filling the v8ui box (drawing and interaction: slider_core.js)
+// slider.js — one slider filling the v8ui box   (drawing: slider_core.js)
 //
-// Attributes (set in the box, e.g. `v8ui slider.js @min -1 @max 1 @bipolar 1 @label drag`,
-// in the inspector, or by message `min <f>`, `max <f>`, `bipolar <0|1>`, `label <sym>`, `selected <0|1>`):
-//   min      number   default 0
-//   max      number   default 1
-//   bipolar  0 | 1    default 0   fill from the middle of the range instead of from min
-//   label    symbol   default null (no label drawn)
-//   selected 0 | 1    default 0   selection state, shown as a white outline (not saved)
+//   v8ui slider.js @sid cutoff @min 20 @max 2000 @label Cutoff
 //
-// Messages:
+// Attributes (saved with the patch)
+//   sid    symbol   default "slider"   the slider's id
+//   min    number   default 0
+//   max    number   default 1
+//   label  symbol   default null       no label drawn when null (underscore = space)
+//
+// Messages
 //   <float> / <int>  set the value and output it
-//   set <float>      set the value without output
+//   set <float>      set the value, no output
+//   reset            back to the start value (0 if in range, else min), output
 //   bang             output the current value
 //
-// Outlets: 0 = value, 1 = selected <0|1> (on ctrl + click, or on a `selected` message)
+// Outlets
+//   0  value
+//   1  <sid> <value>
 //
-// Mouse and keyboard: see slider_core.js.
-// Stored by pattr / presets (getvalueof / setvalueof).
+// Mouse: click / drag sets the value, shift + drag = fine, double-click = reset.
+// pattr / pattrstorage: getvalueof / setvalueof (recall outputs the value).
+//
+// Safety: this script never touches the patcher.
 
 autowatch = 1;
 inlets = 1;
@@ -28,112 +33,118 @@ mgraphics.autofill = 0;
 
 const core = require("slider_core.js");
 
-const slider = new core.Slider("slider", {});
-
-const panel = new core.SliderPanel({ jsthis: this, mgraphics: mgraphics }, {
-    rowHeight: 0,                           // the slider fills the box
-    helperPrefix: "__slider_js_helper_",
-    onChange: function (s, source) {
-        if (source !== "set") outlet(0, s.value);
-        notifyclients();                    // pattr
-    },
-    onSelect: function (s) {
-        outlet(1, "selected", s.selected);
-    },
-});
-panel.setSliders([slider]);
+const slider = new core.Slider("slider", 0, 1, "null");
+let last_x = 0;
 
 //------------------------------------ ATTRIBUTES ------------------------------
 
-declareattribute("min", "getattr_min", "setattr_min", 1);
-declareattribute("max", "getattr_max", "setattr_max", 1);
-declareattribute("bipolar", "getattr_bipolar", "setattr_bipolar", 1);
-declareattribute("label", "getattr_label", "setattr_label", 1);
-declareattribute("selected", "getattr_selected", "setattr_selected", 0);   // not saved: a patch opens with nothing selected
+declareattribute("sid", "get_sid", "set_sid", 1);
+declareattribute("min", "get_min", "set_min", 1);
+declareattribute("max", "get_max", "set_max", 1);
+declareattribute("label", "get_label", "set_label", 1);
 
-function getattr_min() { return slider.min; }
-function getattr_max() { return slider.max; }
-function getattr_bipolar() { return slider.bipolar; }
-function getattr_label() { return slider.label; }
-function getattr_selected() { return slider.selected; }
-
-// A range change keeps the value inside the range, without output
-function setattr_min(v) {
-    slider.configure({ min: v });
-    panel.redraw();
+function get_sid() {
+  return slider.id;
+}
+function get_min() {
+  return slider.min;
+}
+function get_max() {
+  return slider.max;
+}
+function get_label() {
+  return slider.label;
 }
 
-function setattr_max(v) {
-    slider.configure({ max: v });
-    panel.redraw();
+function set_sid(v) {
+  slider.id = String(v);
 }
 
-function setattr_bipolar(v) {
-    slider.configure({ bipolar: v });
-    panel.redraw();
+function set_min(v) {
+  slider.setRange(v, slider.max);
+  mgraphics.redraw();
 }
 
-// Multi-word labels arrive as several arguments
-function setattr_label() {
-    slider.configure({ label: arguments.length ? Array.prototype.join.call(arguments, " ") : "null" });
-    panel.redraw();
+function set_max(v) {
+  slider.setRange(slider.min, v);
+  mgraphics.redraw();
 }
 
-// selected <0|1>: set and report the selection (outlet 1)
-function setattr_selected(v) {
-    panel.setSelected(slider, Number(v));
+// multi-word labels arrive as several arguments
+function set_label() {
+  const a = Array.prototype.slice.call(arguments);
+  slider.setLabel(a.length ? a.join(" ") : "null");
+  mgraphics.redraw();
 }
 
-//------------------------------------ V8UI CALLBACKS --------------------------
+//------------------------------------ VALUE -----------------------------------
 
-function paint() { panel.paint(); }
-function onclick() { panel.click.apply(panel, arguments); }
-function ondrag() { panel.drag.apply(panel, arguments); }
-function ondblclick() { panel.dblclick(); }
-function onidle() { panel.idle(); }
-function onidleout() { panel.idleout(); }
-function onresize() { panel.redraw(); }
+// mode: "user" (output + pattr), "set" (pattr only), "pattr" (output only)
+function commit(v, mode) {
+  if (!slider.setValue(v)) return;
+  if (mode !== "set") emit();
+  if (mode !== "pattr") notifyclients();
+  mgraphics.redraw();
+}
 
-// from the panel's hidden [key] / [mousestate] helpers
-function key_in(code) { panel.keyIn(code); }
-function edit_mouse(button) { panel.editMouse(button); }
-
-function notifydeleted() { panel.dispose(); }
+function emit() {
+  outlet(1, slider.id, slider.value);
+  outlet(0, slider.value);
+}
 
 //------------------------------------ MESSAGES --------------------------------
 
 function msg_float(v) {
-    panel.setValue(slider, v);
+  commit(v, "user");
 }
-
 function msg_int(v) {
-    panel.setValue(slider, v);
+  commit(v, "user");
 }
-
 function set(v) {
-    panel.setValue(slider, v, "set");
+  commit(v, "set");
 }
-
+function reset() {
+  commit(slider.origin(), "user");
+}
 function bang() {
-    outlet(0, slider.value);
+  emit();
 }
 
 //------------------------------------ PATTR -----------------------------------
 
 function getvalueof() {
-    return slider.value;
+  return slider.value;
 }
-
 function setvalueof(v) {
-    panel.setValue(slider, v, "pattr");
+  commit(v, "pattr");
 }
 
-//------------------------------------ INIT ------------------------------------
+//------------------------------------ V8UI CALLBACKS --------------------------
 
-// Box attributes are applied after the script loads: start at the reset value
-// once they are known (pattr restores, if any, come after and win).
-function loadbang() {
-    panel.ready();
-    slider.value = slider.resetValue();
-    panel.redraw();
+function paint() {
+  const size = mgraphics.size;
+  core.paintSlider(mgraphics, slider, 0, 0, size[0], size[1]);
+}
+
+function onresize() {
+  mgraphics.redraw();
+}
+
+function onclick(x, y, button, cmd, shift) {
+  last_x = x;
+  if (!shift) commit(core.valueAtX(slider, x, mgraphics.size[0]), "user");
+}
+
+function ondrag(x, y, button, cmd, shift) {
+  if (!button) return;
+  const w = mgraphics.size[0];
+  commit(
+    shift ? core.valueFine(slider, x, last_x, w) : core.valueAtX(slider, x, w),
+    "user",
+  );
+  last_x = x;
+}
+
+function ondblclick() {
+  commit(slider.origin(), "user");
 }

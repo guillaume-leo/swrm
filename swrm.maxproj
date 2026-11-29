@@ -2,7 +2,7 @@
     "name": "swrm",
     "version": 1,
     "creationdate": 3876237329,
-    "modificationdate": 3876669030,
+    "modificationdate": 3878558584,
     "viewrect": [ 65.0, 208.0, 300.0, 500.0 ],
     "autoorganize": 1,
     "hideprojectwindow": 0,
@@ -23,12 +23,28 @@
             }
         },
         "code": {
+            "rules.js": {
+                "kind": "javascript",
+                "local": 1
+            },
             "tf.simulation.jxs": {
                 "kind": "shader",
                 "local": 1
             },
             "mesh.shader.jxs": {
                 "kind": "shader",
+                "local": 1
+            },
+            "slider.js": {
+                "kind": "javascript",
+                "local": 1
+            },
+            "slider_core.js": {
+                "kind": "javascript",
+                "local": 1
+            },
+            "slider_group.js": {
+                "kind": "javascript",
                 "local": 1
             }
         }

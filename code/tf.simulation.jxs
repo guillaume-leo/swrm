@@ -257,6 +257,7 @@ void main() {
     handleBounds(pos, vel);
 
     state_out = vec4(pos, vel);
+    // state_out = vec4(pos, vel);
 }
 ]]>
         </program>
