@@ -9,25 +9,8 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 34.0, 77.0, 1358.0, 921.0 ],
+        "rect": [ 35.0, 85.0, 1246.0, 905.0 ],
         "boxes": [
-            {
-                "box": {
-                    "id": "obj-85",
-                    "maxclass": "newobj",
-                    "numinlets": 1,
-                    "numoutlets": 3,
-                    "outlettype": [ "", "", "" ],
-                    "patching_rect": [ 146.0, 1130.0, 55.0, 22.0 ],
-                    "restore": [ 0 ],
-                    "saved_object_attributes": {
-                        "parameter_enable": 0,
-                        "parameter_mappable": 0
-                    },
-                    "text": "pattr test",
-                    "varname": "test"
-                }
-            },
             {
                 "box": {
                     "id": "obj-84",
@@ -37,38 +20,13 @@
                     "outlettype": [ "" ],
                     "patching_rect": [ 317.0, 1338.0, 73.0, 22.0 ],
                     "saved_object_attributes": {
-                        "client_rect": [ 1, 65, 959, 997 ],
+                        "client_rect": [ 4, 44, 358, 172 ],
                         "parameter_enable": 0,
-                        "parameter_mappable": 0
+                        "parameter_mappable": 0,
+                        "storage_rect": [ 583, 69, 1034, 197 ]
                     },
                     "text": "pattrstorage",
                     "varname": "u092000588"
-                }
-            },
-            {
-                "box": {
-                    "embed": 0,
-                    "embedstate": [
-                        [ "bipolar", 1 ],
-                        [ "label", "coucou" ],
-                        [ "max", 1 ],
-                        [ "min", -1 ]
-                    ],
-                    "filename": "slider.js",
-                    "id": "obj-69",
-                    "maxclass": "v8ui",
-                    "numinlets": 1,
-                    "numoutlets": 2,
-                    "outlettype": [ "", "" ],
-                    "parameter_enable": 0,
-                    "patching_rect": [ 140.0, 1257.0, 219.0, 48.0 ],
-                    "textfile": {
-                        "filename": "slider.js",
-                        "flags": 0,
-                        "embed": 0,
-                        "autowatch": 1
-                    },
-                    "varname": "v8ui"
                 }
             },
             {
@@ -1236,77 +1194,6 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 1169.0, 561.0, 150.0, 22.0 ]
                 }
-            },
-            {
-                "box": {
-                    "id": "obj-73",
-                    "maxclass": "message",
-                    "numinlets": 2,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 140.0, 1221.0, 33.0, 22.0 ],
-                    "text": "read"
-                }
-            },
-            {
-                "box": {
-                    "attr": "min",
-                    "id": "obj-80",
-                    "maxclass": "attrui",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "parameter_enable": 0,
-                    "patching_rect": [ 176.0, 1221.0, 150.0, 22.0 ]
-                }
-            },
-            {
-                "box": {
-                    "attr": "max",
-                    "id": "obj-81",
-                    "maxclass": "attrui",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "parameter_enable": 0,
-                    "patching_rect": [ 176.0, 1195.0, 150.0, 22.0 ]
-                }
-            },
-            {
-                "box": {
-                    "attr": "label",
-                    "id": "obj-82",
-                    "maxclass": "attrui",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "parameter_enable": 0,
-                    "patching_rect": [ 176.0, 1168.0, 150.0, 22.0 ]
-                }
-            },
-            {
-                "box": {
-                    "attr": "bipolar",
-                    "id": "obj-83",
-                    "maxclass": "attrui",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "parameter_enable": 0,
-                    "patching_rect": [ 329.0, 1221.0, 150.0, 22.0 ]
-                }
-            },
-            {
-                "box": {
-                    "attr": "selected",
-                    "id": "obj-86",
-                    "maxclass": "attrui",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "parameter_enable": 0,
-                    "patching_rect": [ 203.0, 1121.0, 150.0, 22.0 ]
-                }
             }
         ],
         "lines": [
@@ -1713,12 +1600,6 @@
             },
             {
                 "patchline": {
-                    "destination": [ "obj-69", 0 ],
-                    "source": [ "obj-73", 0 ]
-                }
-            },
-            {
-                "patchline": {
                     "destination": [ "obj-67", 0 ],
                     "source": [ "obj-74", 0 ]
                 }
@@ -1749,47 +1630,22 @@
             },
             {
                 "patchline": {
-                    "destination": [ "obj-69", 0 ],
-                    "source": [ "obj-80", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-69", 0 ],
-                    "source": [ "obj-81", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-69", 0 ],
-                    "source": [ "obj-82", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-69", 0 ],
-                    "source": [ "obj-83", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-69", 0 ],
-                    "source": [ "obj-85", 1 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-69", 0 ],
-                    "source": [ "obj-86", 0 ]
-                }
-            },
-            {
-                "patchline": {
                     "destination": [ "obj-34", 0 ],
                     "source": [ "obj-9", 0 ]
                 }
             }
         ],
+        "parameters": {
+            "parameterbanks": {
+                "0": {
+                    "index": 0,
+                    "name": "",
+                    "parameters": [ "-", "-", "-", "-", "-", "-", "-", "-" ],
+                    "buttons": [ "-", "-", "-", "-", "-", "-", "-", "-" ]
+                }
+            },
+            "inherited_shortname": 1
+        },
         "autosave": 0
     }
 }

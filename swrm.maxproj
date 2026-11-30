@@ -2,7 +2,7 @@
     "name": "swrm",
     "version": 1,
     "creationdate": 3876237329,
-    "modificationdate": 3878558584,
+    "modificationdate": 3878815324,
     "viewrect": [ 65.0, 208.0, 300.0, 500.0 ],
     "autoorganize": 1,
     "hideprojectwindow": 0,
@@ -14,6 +14,10 @@
                 "kind": "patcher",
                 "local": 1,
                 "toplevel": 1
+            },
+            "s_slider.maxpat": {
+                "kind": "patcher",
+                "local": 1
             }
         },
         "media": {
@@ -33,18 +37,6 @@
             },
             "mesh.shader.jxs": {
                 "kind": "shader",
-                "local": 1
-            },
-            "slider.js": {
-                "kind": "javascript",
-                "local": 1
-            },
-            "slider_core.js": {
-                "kind": "javascript",
-                "local": 1
-            },
-            "slider_group.js": {
-                "kind": "javascript",
                 "local": 1
             }
         }
