@@ -89,6 +89,12 @@ out vec4 state_out;
 #define FORCE_DIV       200.0
 #define STRAFE_DIV      10.0
 
+// Safety limits
+#define MAX_DRAG        0.999
+#define MAX_SPEED       0.05
+#define MAX_POS         1.0e3
+#define MAX_SENSOR      1.0e3
+
 //------------------------------------ HASH ------------------------------------
 
 // PCG hash
@@ -98,11 +104,18 @@ uint pcg_hash(uint seed) {
     return (word >> 22u) ^ word;
 }
 
+// Returns a float in [0, 1[ (24 bits, exact in float32)
 float hash(vec2 co) {
     uvec2 u = uvec2(floatBitsToUint(co.x), floatBitsToUint(co.y));
     uint h = pcg_hash(u.x ^ pcg_hash(u.y));
-    return float(h) / float(0xffffffffu);
+    return float(h >> 8u) / 16777216.0;
 }
+
+//------------------------------------ SAFETY ----------------------------------
+
+// NaN-proof checks: comparisons with NaN are false, so "!(x < limit)" catches NaN and Inf.
+bool is_bad(float x, float limit) { return !(abs(x) < limit); }
+bool is_bad(vec2 v, float limit)  { return is_bad(v.x, limit) || is_bad(v.y, limit); }
 
 //------------------------------------ RULES -----------------------------------
 
@@ -227,6 +240,12 @@ void main() {
     vec2 pos = state.xy;
     vec2 vel = state.zw;
 
+    // Sanitize: corrupted state (NaN / Inf / diverged) -> respawn
+    if (is_bad(pos, MAX_POS) || is_bad(vel, 1.0)) {
+        state_out = reset_state(id, cohort_val);
+        return;
+    }
+
     // sensors
     float sample_dist = 0.01 * sensor_distance;
     vec2 orientation = safenorm(vel);
@@ -239,6 +258,10 @@ void main() {
     vec2 ltap = sampleTexAtPos(pos + left_offset,  trail_tex).xy * sensor_gain;
     vec2 rtap = sampleTexAtPos(pos + right_offset, trail_tex).xy * sensor_gain;
 
+    // sanitize sensors (NaN-proof: NaN -> 0)
+    if (is_bad(ltap, MAX_SENSOR)) ltap = vec2(0.0);
+    if (is_bad(rtap, MAX_SENSOR)) rtap = vec2(0.0);
+
     // rule
     vec4 freq[N_CENTERS];
     vec4 amp[N_CENTERS];
@@ -250,14 +273,28 @@ void main() {
     force  *= global_force_mult / FORCE_DIV;
     strafe *= global_force_mult / STRAFE_DIV;
 
-    // integrate
-    vel = vel * drag + force;
+    // sanitize forces
+    if (is_bad(force, MAX_SENSOR))  force  = vec2(0.0);
+    if (is_bad(strafe, MAX_SENSOR)) strafe = vec2(0.0);
+
+    // integrate (drag clamped so the velocity update stays contractive)
+    float d = clamp(drag, 0.0, MAX_DRAG);
+    vel = vel * d + force;
+
+    float sp = length(vel);
+    if (sp > MAX_SPEED) vel *= MAX_SPEED / sp;
+
     pos += vel + strafe * strafe_power;
 
     handleBounds(pos, vel);
 
+    // last safety net before writing back to the feedback buffer
+    if (is_bad(pos, MAX_POS) || is_bad(vel, 1.0)) {
+        state_out = reset_state(id, cohort_val);
+        return;
+    }
+
     state_out = vec4(pos, vel);
-    // state_out = vec4(pos, vel);
 }
 ]]>
         </program>
