@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 35.0, 85.0, 902.0, 905.0 ],
+        "rect": [ 34.0, 77.0, 1852.0, 921.0 ],
         "openinpresentation": 1,
         "boxes": [
             {
@@ -29,7 +29,7 @@
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 84.0, 301.0, 58.0, 22.0 ],
+                    "patching_rect": [ 84.0, 338.0, 58.0, 22.0 ],
                     "text": "s params"
                 }
             },
@@ -74,7 +74,7 @@
             },
             {
                 "box": {
-                    "code": "var paramID = null\r\n\r\nfunction bang()\r\n{\r\n    const dict = new Dict(\"params\")\r\n    const params = dict.get(\"data\")\r\n    const param = JSON.parse(JSON.stringify(params)).find(p => p.id === paramID)\r\n    if (param === undefined) {\r\n        return error(`\\n param ${paramID} not found in dict params`)\r\n    } \r\n    this.patcher.getnamed(\"label\").message(\"set\", param.label)\r\n    this.patcher.getnamed(\"send\").message(\"set\", param.send, \"$1\")\r\n    const slider = this.patcher.getnamed(\"slider\")\r\n    slider.message(\"min\", param.min)\r\n    slider.message(\"size\", param.max - param.min)\r\n    slider.message(param.default)\r\n    \r\n    \r\n}",
+                    "code": "var paramID = null\r\n\r\nfunction bang()\r\n{\r\n    const dict = new Dict(\"params\")\r\n    const params = dict.get(\"data\")\r\n    const param = JSON.parse(JSON.stringify(params)).find(p => p.id === paramID)\r\n    if (param === undefined) {\r\n        return error(`\\n param ${paramID} not found in dict params`)\r\n    } \r\n    this.patcher.getnamed(\"label\").message(\"set\", param.label)\r\n    this.patcher.getnamed(\"send\").message(\"set\", param.send.split(' '), \"$1\")\r\n    const slider = this.patcher.getnamed(\"slider\")\r\n    slider.message(\"min\", param.min)\r\n    slider.message(\"size\", param.max - param.min)\r\n    slider.message(param.default)\r\n    \r\n    if (param.invisible === 1) {\r\n        this.patcher.getnamed(paramID).message(\"invisible\", 1)\r\n    }\r\n    \r\n    const box = this.patcher.box\n    if (box) {\n        box.varname = paramID\n    }\r\n    \r\n}",
                     "filename": "none",
                     "fontface": 0,
                     "fontname": "<Monospaced>",
@@ -84,7 +84,7 @@
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 358.0, 320.0, 500.0, 276.0 ],
+                    "patching_rect": [ 358.0, 320.0, 705.0, 528.0 ],
                     "saved_object_attributes": {
                         "parameter_enable": 0
                     }

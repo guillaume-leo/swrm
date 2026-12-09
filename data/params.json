@@ -1,0 +1,104 @@
+{
+    "data": [
+        {
+            "id": "n_cohorts",
+            "label": "nb of cohorts",
+            "min": 1,
+            "max": 8,
+            "send": "sim n_cohorts"
+        },
+        {
+            "id": "mutation",
+            "label": "mutation",
+            "min": 0,
+            "max": 5,
+            "send": "sim mutation"
+        },
+        {
+            "id": "sensor_gain",
+            "label": "gain",
+            "min": 0,
+            "max": 50,
+            "send": "sim sensor_gain"
+        },
+        {
+            "id": "sensor_angle",
+            "label": "angle",
+            "min": 0,
+            "max": 1.57,
+            "send": "sim sensor_angle"
+        },
+        {
+            "id": "sensor_distance",
+            "label": "distance",
+            "min": 0,
+            "max": 5,
+            "send": "sim sensor_distance"
+        },
+        {
+            "id": "global_force_mult",
+            "label": "global force",
+            "min": 0,
+            "max": 5,
+            "send": "sim global_force_mult"
+        },
+        {
+            "id": "axial_force",
+            "label": "axial",
+            "min": 0,
+            "max": 5,
+            "send": "sim axial_force"
+        },
+        {
+            "id": "lateral_force",
+            "label": "lateral",
+            "min": 0,
+            "max": 5,
+            "send": "sim lateral_force"
+        },
+        {
+            "id": "strafe_power",
+            "label": "strafe",
+            "min": 0,
+            "max": 5,
+            "send": "sim strafe_power"
+        },
+        {
+            "id": "drag",
+            "label": "drag",
+            "min": 0,
+            "max": 1,
+            "send": "sim drag"
+        },
+        {
+            "id": "hazard_rate",
+            "label": "respawn",
+            "min": 0,
+            "max": 1,
+            "send": "sim hazard_rate"
+        },
+        {
+            "id": "boundary_mode",
+            "label": "boundary_mode",
+            "min": 0,
+            "max": 3,
+            "send": "sim boundary_mode"
+        },
+        {
+            "id": "enable_global",
+            "label": "enable",
+            "min": 0,
+            "max": 1,
+            "send": "global enable_global",
+            "invisible": 1
+        },
+        {
+            "id": "enable_tf",
+            "label": "enable tf",
+            "min": 0,
+            "max": 1,
+            "send": "global enable_tf",
+            "invisible": 1
+        }
+    ]
+}

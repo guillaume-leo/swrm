@@ -59,7 +59,8 @@ uniform float n_cohorts;
 uniform float particle_count;
 uniform float frame;
 
-uniform float mutation;          // 0 = base rule, 1 = cohort's target rule, >1 extrapolates
+uniform float mutation;          // 0 = all cohorts use row 0 (cohort 1's rule),
+                                 // 1 = each cohort uses its own row, >1 extrapolates away from row 0
 
 uniform float sensor_gain;
 uniform float sensor_angle;      // in units of PI
@@ -76,7 +77,7 @@ uniform float aspect;
 uniform float boundary_mode;
 
 uniform sampler2D trail_tex;     // xy = deposited velocities
-uniform sampler2D cohort_rules;  // 20 x 65, row 0 = base, row c+1 = target of cohort c,
+uniform sampler2D cohort_rules;  // 20 x 8, row c = rule of cohort c (row 0 = cohort 1 = reference),
                                  // cell 2i = freq_i, 2i+1 = amp_i
 
 in vec4 state;   // xy = pos, zw = vel
@@ -120,16 +121,18 @@ bool is_bad(vec2 v, float limit)  { return is_bad(v.x, limit) || is_bad(v.y, lim
 //------------------------------------ RULES -----------------------------------
 
 // Read the cohort's rule once into local arrays:
-// mix(base, target[cohort], mutation)
+// mix(row 0, row[cohort], mutation)
+// mutation = 0 -> every cohort behaves like cohort 1 (row 0)
+// cohort 1 (row 0) is unaffected by mutation
 void load_rule(int cohort, out vec4 freq[N_CENTERS], out vec4 amp[N_CENTERS]) {
-    int row = cohort + 1;
+    int row = clamp(cohort, 0, textureSize(cohort_rules, 0).y - 1);
     for (int i = 0; i < N_CENTERS; i++) {
-        vec4 base_freq = texelFetch(cohort_rules, ivec2(2 * i,     0),   0);
-        vec4 base_amp  = texelFetch(cohort_rules, ivec2(2 * i + 1, 0),   0);
-        vec4 tgt_freq  = texelFetch(cohort_rules, ivec2(2 * i,     row), 0);
-        vec4 tgt_amp   = texelFetch(cohort_rules, ivec2(2 * i + 1, row), 0);
-        freq[i] = mix(base_freq, tgt_freq, mutation);
-        amp[i]  = mix(base_amp,  tgt_amp,  mutation);
+        vec4 ref_freq = texelFetch(cohort_rules, ivec2(2 * i,     0),   0);
+        vec4 ref_amp  = texelFetch(cohort_rules, ivec2(2 * i + 1, 0),   0);
+        vec4 own_freq = texelFetch(cohort_rules, ivec2(2 * i,     row), 0);
+        vec4 own_amp  = texelFetch(cohort_rules, ivec2(2 * i + 1, row), 0);
+        freq[i] = mix(ref_freq, own_freq, mutation);
+        amp[i]  = mix(ref_amp,  own_amp,  mutation);
     }
 }
 
@@ -279,12 +282,14 @@ void main() {
 
     // integrate (drag clamped so the velocity update stays contractive)
     float d = clamp(drag, 0.0, MAX_DRAG);
-    vel = vel * d + force;
+    // strafe goes through the velocity (smoothed by drag) instead of jumping the position.
+    // Scaled by (1 - d) so its steady-state displacement matches the old direct behavior.
+    vel = vel * d + force + strafe * strafe_power * (1.0 - d);
 
     float sp = length(vel);
     if (sp > MAX_SPEED) vel *= MAX_SPEED / sp;
 
-    pos += vel + strafe * strafe_power;
+    pos += vel;
 
     handleBounds(pos, vel);
 

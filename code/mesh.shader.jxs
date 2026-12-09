@@ -2,24 +2,38 @@
     <description>Particle render shader</description>
     <param name="state" type="vec4" state="VERTEX_ATTR0" />
     <param name="modelViewProjectionMatrix" type="mat4" state="MODELVIEW_PROJECTION_MATRIX" />
+    <param name="particle_count" type="float" default="1000.0" />
+    <param name="nb_of_cohorts" type="float" default="4.0" />
     <language name="glsl" version="1.5">
         <bind param="state" program="vp" />
         <bind param="modelViewProjectionMatrix" program="vp" />
+        <bind param="particle_count" program="vp" />
+        <bind param="nb_of_cohorts" program="vp" />
         <program name="vp" type="vertex">
 <![CDATA[
 #version 330 core
 uniform mat4 modelViewProjectionMatrix;
+uniform float particle_count;
+uniform float nb_of_cohorts;
 in vec4 state;      // par instance : xy = pos, zw = vel
 
 out jit_PerVertex {
     flat vec2 vel;
-    flat int id;
+    flat float cohort;   // 0..1
 } jit_out;
 
 void main() {
     gl_Position = modelViewProjectionMatrix * vec4(state.xy, 0., 1.);
     jit_out.vel = state.zw;
-    jit_out.id  = gl_VertexID;   
+
+    // Taille d'une cohorte (au moins 1 pour éviter la division par 0)
+    float per_cohort = max(floor(particle_count / nb_of_cohorts), 1.0);
+
+    // Index de cohorte, borné pour absorber le reste de la division
+    float idx = float(gl_VertexID);   // ou gl_InstanceID selon ton draw
+    float c = min(floor(idx / per_cohort), nb_of_cohorts - 1.0);
+
+    jit_out.cohort = c / max(nb_of_cohorts - 1.0, 1.0);   // normalisé 0..1
 }
 ]]>
         </program>
@@ -28,14 +42,22 @@ void main() {
 #version 330 core
 in jit_PerVertex {
     flat vec2 vel;
-    flat int id;
+    flat float cohort;
 } jit_in;
 
 layout(location = 0) out vec4 outColor;
 layout(location = 1) out vec4 outNormal;
 
+vec3 palette(float t) {
+    vec3 a = vec3(0.5, 0.5, 0.5);
+    vec3 b = vec3(0.5, 0.5, 0.5);
+    vec3 c = vec3(1.0, 1.0, 1.0);
+    vec3 d = vec3(0.00, 0.33, 0.67);
+    return a + b * cos(6.28318 * (c * t + d));
+}
+
 void main() {
-    outColor  = jit_in.id < 500000 ? vec4(1.0, 0.0, 0.0, 1.0) : vec4(0.0, 1.0, 0.0, 1.0);
+    outColor  = vec4(1.0,1.0,1.0, 0.061250);
     outNormal = vec4(jit_in.vel, 0.0, 1.0);
 }
 ]]>
