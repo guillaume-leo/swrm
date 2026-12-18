@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 34.0, 85.0, 1371.0, 905.0 ],
+        "rect": [ 995.0, 85.0, 525.0, 396.0 ],
         "openinpresentation": 1,
         "boxes": [
             {
@@ -106,7 +106,7 @@
             },
             {
                 "box": {
-                    "code": "var paramID = null\r\n\r\nfunction bang()\r\n{\r\n    const dict = new Dict(\"params\")\r\n    const params = dict.get(\"data\")\r\n    const param = JSON.parse(JSON.stringify(params)).find(p => p.id === paramID)\r\n    if (param === undefined) {\r\n        return error(`\\n param ${paramID} not found in dict params`)\r\n    } \r\n    this.patcher.getnamed(\"label\").message(\"set\", param.label)\r\n    this.patcher.getnamed(\"send\").message(\"set\", param.send.split(' '), \"$1\")\r\n    \r\n    if (param.invisible === 1) {\r\n        this.patcher.getnamed(paramID).message(\"invisible\", 1)\r\n    }\r\n    \r\n    const box = this.patcher.box\n    if (box) {\n        box.varname = paramID\n    }\r\n    \r\n}",
+                    "code": "var paramID = null\r\n\r\nfunction bang()\r\n{\r\n    const dict = new Dict(\"params\")\r\n    const params = dict.get(\"data\")\r\n    const param = JSON.parse(JSON.stringify(params)).find(p => p.id === paramID)\r\n    if (param === undefined) {\r\n        return error(`\\n param ${paramID} not found in dict params`)\r\n    } \r\n    this.patcher.getnamed(\"label\").message(\"set\", param.label)\r\n    this.patcher.getnamed(\"send\").message(\"set\", param.send, \"$1\")\r\n    \r\n    if (param.invisible === 1) {\r\n        this.patcher.getnamed(paramID).message(\"invisible\", 1)\r\n    }\r\n    \r\n    const box = this.patcher.box\n    if (box) {\n        box.varname = paramID\n    }\r\n    \r\n}",
                     "filename": "none",
                     "fontface": 0,
                     "fontname": "<Monospaced>",
@@ -135,7 +135,7 @@
             },
             {
                 "box": {
-                    "bgcolor": [ 0.0, 0.0, 0.0, 1.0 ],
+                    "bgcolor": [ 0.5568627450980392, 0.5568627450980392, 0.5568627450980392, 0.81 ],
                     "fontface": 1,
                     "fontname": "Fira Mono",
                     "fontsize": 10.0,
@@ -146,6 +146,7 @@
                     "patching_rect": [ 84.0, 37.0, 122.0, 18.0 ],
                     "presentation": 1,
                     "presentation_rect": [ 1.0, 1.0, 237.0, 18.0 ],
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ],
                     "varname": "label"
                 }
             }

@@ -14,15 +14,15 @@
                 "kind": "patcher",
                 "local": 1
             },
+            "s_select.maxpat": {
+                "kind": "patcher",
+                "local": 1
+            },
             "s_slider.maxpat": {
                 "kind": "patcher",
                 "local": 1
             },
             "s_toggle.maxpat": {
-                "kind": "patcher",
-                "local": 1
-            },
-            "s_select.maxpat": {
                 "kind": "patcher",
                 "local": 1
             }
@@ -58,6 +58,10 @@
             }
         },
         "code": {
+            "slider.js": {
+                "kind": "javascript",
+                "local": 1
+            },
             "rules.js": {
                 "kind": "javascript",
                 "local": 1
@@ -85,7 +89,7 @@
     "hideprojectwindow": 0,
     "includepackages": 0,
     "layout": {    },
-    "modificationdate": 3879568600,
+    "modificationdate": 3880469412,
     "name": "swrm",
     "readonly": 0,
     "searchpath": {    },

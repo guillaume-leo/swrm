@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 34.0, 77.0, 1852.0, 921.0 ],
+        "rect": [ 995.0, 85.0, 525.0, 396.0 ],
         "openinpresentation": 1,
         "boxes": [
             {
@@ -40,7 +40,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 84.0, 253.0, 106.0, 22.0 ],
+                    "patching_rect": [ 84.0, 253.0, 108.0, 22.0 ],
                     "varname": "send"
                 }
             },
@@ -51,8 +51,8 @@
                     "numinlets": 1,
                     "numoutlets": 3,
                     "outlettype": [ "", "", "" ],
-                    "patching_rect": [ 113.0, 138.0, 49.0, 22.0 ],
-                    "restore": [ -0.0748898678414095 ],
+                    "patching_rect": [ 113.0, 138.0, 130.0, 22.0 ],
+                    "restore": [ 0.24229074889867844 ],
                     "saved_object_attributes": {
                         "parameter_enable": 0,
                         "parameter_mappable": 0
@@ -68,13 +68,13 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 358.0, 288.0, 148.0, 22.0 ],
+                    "patching_rect": [ 358.0, 288.0, 229.0, 22.0 ],
                     "text": "setprop paramID #1, bang"
                 }
             },
             {
                 "box": {
-                    "code": "var paramID = null\r\n\r\nfunction bang()\r\n{\r\n    const dict = new Dict(\"params\")\r\n    const params = dict.get(\"data\")\r\n    const param = JSON.parse(JSON.stringify(params)).find(p => p.id === paramID)\r\n    if (param === undefined) {\r\n        return error(`\\n param ${paramID} not found in dict params`)\r\n    } \r\n    this.patcher.getnamed(\"label\").message(\"set\", param.label)\r\n    this.patcher.getnamed(\"send\").message(\"set\", param.send.split(' '), \"$1\")\r\n    const slider = this.patcher.getnamed(\"slider\")\r\n    slider.message(\"min\", param.min)\r\n    slider.message(\"size\", param.max - param.min)\r\n    slider.message(param.default)\r\n    \r\n    if (param.invisible === 1) {\r\n        this.patcher.getnamed(paramID).message(\"invisible\", 1)\r\n    }\r\n    \r\n    const box = this.patcher.box\n    if (box) {\n        box.varname = paramID\n    }\r\n    \r\n}",
+                    "code": "var paramID = null\r\n\r\nfunction bang()\r\n{\r\n    const dict = new Dict(\"params\")\r\n    const params = dict.get(\"data\")\r\n    const param = JSON.parse(JSON.stringify(params)).find(p => p.id === paramID)\r\n    if (param === undefined) {\r\n        return error(`\\n param ${paramID} not found in dict params`)\r\n    } \r\n    if (param.label) this.patcher.getnamed(\"label\").message(\"set\", param.label)\r\n    \r\n    this.patcher.getnamed(\"send\").message(\"set\", param.send, \"$1\")\r\n    const slider = this.patcher.getnamed(\"slider\")\r\n    slider.message(\"min\", param.min)\r\n    slider.message(\"size\", param.max - param.min)\r\n    slider.message(param.default)\r\n    \r\n    if (param.invisible === 1) {\r\n        this.patcher.getnamed(paramID).message(\"invisible\", 1)\r\n    }\r\n    \r\n    if (param.default) this.patcher.getnamed(paramID).setvalueof(param.default)\r\n    \r\n    const box = this.patcher.box\n    if (box) {\n        box.varname = paramID\n    }\r\n    \r\n}",
                     "filename": "none",
                     "fontface": 0,
                     "fontname": "<Monospaced>",
@@ -135,29 +135,30 @@
             {
                 "box": {
                     "bgcolor": [ 0.03529411764705882, 0.03529411764705882, 0.03529411764705882, 0.0 ],
-                    "elementcolor": [ 0.18873549707594214, 0.18873544368815295, 0.1887354576392352, 0.56 ],
+                    "elementcolor": [ 0.047058823529411764, 0.047058823529411764, 0.047058823529411764, 1.0 ],
                     "floatoutput": 1,
                     "id": "obj-1",
                     "inputrangemode": 1,
-                    "knobcolor": [ 1.0, 1.0, 1.0, 0.32 ],
-                    "knobshape": 5,
+                    "knobcolor": [ 1.0, 1.0, 1.0, 0.0 ],
+                    "knobshape": 3,
                     "maxclass": "slider",
-                    "min": -1.0,
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
                     "parameter_enable": 0,
                     "patching_rect": [ 84.0, 73.0, 237.0, 23.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 1.0, 2.0, 237.0, 17.0 ],
+                    "presentation_rect": [ 1.0, 0.0, 237.0, 19.0 ],
                     "relative": 1,
-                    "size": 2.0,
+                    "size": 1.0,
+                    "thickness": 1.0,
                     "varname": "slider"
                 }
             },
             {
                 "box": {
-                    "bgcolor": [ 0.0, 0.0, 0.0, 1.0 ],
+                    "bgcolor": [ 0.40784313725490196, 0.40784313725490196, 0.40784313725490196, 0.81 ],
+                    "bubble_bgcolor": [ 0.2196078431372549, 0.2196078431372549, 0.2196078431372549, 0.0 ],
                     "fontface": 1,
                     "fontname": "Fira Mono",
                     "fontsize": 10.0,
@@ -168,6 +169,7 @@
                     "patching_rect": [ 84.0, 37.0, 122.0, 18.0 ],
                     "presentation": 1,
                     "presentation_rect": [ 1.0, 1.0, 237.0, 18.0 ],
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ],
                     "varname": "label"
                 }
             }

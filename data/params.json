@@ -5,91 +5,93 @@
             "label": "nb of cohorts",
             "min": 1,
             "max": 8,
-            "send": "sim n_cohorts"
+            "send": ["sim", "n_cohorts"]
         },
         {
             "id": "mutation",
             "label": "mutation",
             "min": 0,
             "max": 5,
-            "send": "sim mutation"
+            "send": ["sim", "mutation"]
         },
         {
             "id": "sensor_gain",
             "label": "gain",
             "min": 0,
             "max": 50,
-            "send": "sim sensor_gain"
+            "send": ["sim", "sensor_gain"]
         },
         {
             "id": "sensor_angle",
             "label": "angle",
             "min": 0,
             "max": 1.57,
-            "send": "sim sensor_angle"
+            "send": ["sim", "sensor_angle"]
         },
         {
             "id": "sensor_distance",
             "label": "distance",
             "min": 0,
             "max": 5,
-            "send": "sim sensor_distance"
+            "send": ["sim", "sensor_distance"]
         },
         {
             "id": "global_force_mult",
             "label": "global force",
             "min": 0,
             "max": 5,
-            "send": "sim global_force_mult"
+            "send": ["sim", "global_force_mult"]
         },
         {
             "id": "axial_force",
             "label": "axial",
             "min": 0,
             "max": 5,
-            "send": "sim axial_force"
+            "send": ["sim", "axial_force"]
         },
         {
             "id": "lateral_force",
             "label": "lateral",
             "min": 0,
             "max": 5,
-            "send": "sim lateral_force"
+            "send": ["sim", "lateral_force"]
         },
         {
             "id": "strafe_power",
             "label": "strafe",
             "min": 0,
             "max": 5,
-            "send": "sim strafe_power"
+            "send": ["sim", "strafe_power"]
         },
         {
             "id": "drag",
             "label": "drag",
             "min": 0,
             "max": 1,
-            "send": "sim drag"
+            "send": ["sim", "drag"]
         },
         {
             "id": "hazard_rate",
             "label": "respawn",
             "min": 0,
             "max": 1,
-            "send": "sim hazard_rate"
+            "send": ["sim", "hazard_rate"]
         },
         {
             "id": "boundary_mode",
-            "label": "boundary_mode",
+            "label": "bounds behavior",
             "min": 0,
             "max": 3,
-            "send": "sim boundary_mode"
+            "items": ["wrap", "bounce"], 
+            "send": ["sim", "boundary_mode"],
+            "default": 1
         },
         {
             "id": "enable_global",
             "label": "enable",
             "min": 0,
             "max": 1,
-            "send": "global enable_global",
+            "send": ["global", "enable_global"],
             "invisible": 1
         },
         {
@@ -97,8 +99,72 @@
             "label": "enable tf",
             "min": 0,
             "max": 1,
-            "send": "global enable_tf",
+            "send": ["global", "enable_tf"],
             "invisible": 1
+        },
+        {
+            "id": "rules_deviation_1",
+            "label": null,
+            "min": -1.5,
+            "max": 1.5,
+            "default": 0,
+            "send": ["rules", "deviation", 1]
+        },
+        {
+            "id": "rules_deviation_2",
+            "label": null,
+            "min": -1.5,
+            "max": 1.5,
+            "default": 0,
+            "send": ["rules", "deviation", 2]
+        },
+        {
+            "id": "rules_deviation_3",
+            "label": null,
+            "min": -1.5,
+            "max": 1.5,
+            "default": 0,
+            "send": ["rules", "deviation", 3]
+        },
+        {
+            "id": "rules_deviation_4",
+            "label": null,
+            "min": -1.5,
+            "max": 1.5,
+            "default": 0,
+            "send": ["rules", "deviation", 4]
+        },
+        {
+            "id": "rules_deviation_5",
+            "label": null,
+            "min": -1.5,
+            "max": 1.5,
+            "default": 0,
+            "send": ["rules", "deviation", 5]
+        },
+        {
+            "id": "rules_deviation_6",
+            "label": null,
+            "min": -1.5,
+            "max": 1.5,
+            "default": 0,
+            "send": ["rules", "deviation", 6]
+        },
+        {
+            "id": "rules_deviation_7",
+            "label": null,
+            "min": -1.5,
+            "max": 1.5,
+            "default": 0,
+            "send": ["rules", "deviation", 7]
+        },
+        {
+            "id": "rules_deviation_8",
+            "label": null,
+            "min": -1.5,
+            "max": 1.5,
+            "default": 0,
+            "send": ["rules", "deviation", 8]
         }
     ]
 }
