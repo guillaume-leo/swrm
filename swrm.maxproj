@@ -7,8 +7,7 @@
             "main.maxpat": {
                 "kind": "patcher",
                 "local": 1,
-                "toplevel": 1,
-                "disclosed": 0
+                "toplevel": 1
             },
             "rules.maxpat": {
                 "kind": "patcher",
@@ -73,6 +72,14 @@
             "mesh.shader.jxs": {
                 "kind": "shader",
                 "local": 1
+            },
+            "select.js": {
+                "kind": "javascript",
+                "local": 1
+            },
+            "toggle.js": {
+                "kind": "javascript",
+                "local": 1
             }
         },
         "data": {
@@ -89,7 +96,7 @@
     "hideprojectwindow": 0,
     "includepackages": 0,
     "layout": {    },
-    "modificationdate": 3880469412,
+    "modificationdate": 3880471996,
     "name": "swrm",
     "readonly": 0,
     "searchpath": {    },

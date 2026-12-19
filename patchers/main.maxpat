@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 34.0, 77.0, 1487.0, 921.0 ],
+        "rect": [ 134.0, 134.0, 1487.0, 921.0 ],
         "showontab": 1,
         "boxes": [
             {
@@ -598,9 +598,158 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 34.0, 103.0, 1487.0, 895.0 ],
+                        "rect": [ 134.0, 160.0, 1487.0, 895.0 ],
                         "showontab": 1,
                         "boxes": [
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "slider.js",
+                                    "id": "obj-16",
+                                    "jsarguments": [ "rules_deviation_1" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 403.0, 775.0, 240.0, 27.0 ],
+                                    "textfile": {
+                                        "filename": "slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_deviation_1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "toggle.js",
+                                    "id": "obj-14",
+                                    "jsarguments": [ "enable_global" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 57.0, 523.0, 164.0, 27.0 ],
+                                    "textfile": {
+                                        "filename": "toggle.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    }
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-13",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 1007.0, 47.0, 272.0, 20.0 ],
+                                    "text": "v8ui @filename toggle @border 0 @jsarguments ",
+                                    "textcolor": [ 0.34901960784313724, 0.34901960784313724, 0.34901960784313724, 1.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "select.js",
+                                    "id": "obj-12",
+                                    "jsarguments": [ "boundary_mode" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 520.0, 561.0, 218.0, 45.0 ],
+                                    "textfile": {
+                                        "filename": "select.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "boundary_mode"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-11",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 1008.0, 91.0, 270.0, 20.0 ],
+                                    "text": "v8ui @filename select @border 0 @jsarguments ",
+                                    "textcolor": [ 0.34901960784313724, 0.34901960784313724, 0.34901960784313724, 1.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-8",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 4,
+                                    "outlettype": [ "", "", "", "" ],
+                                    "patching_rect": [ 642.0, 516.0, 56.0, 22.0 ],
+                                    "restore": {
+                                        "boundary_mode": [ 0 ],
+                                        "n_cohorts": [ 1 ],
+                                        "rules_deviation_1": [ -0.006194183259131783 ],
+                                        "sensor_angle": [ 0.17046613027104598 ],
+                                        "sensor_distance": [ 0 ],
+                                        "sensor_gain": [ 44.663913436471525 ]
+                                    },
+                                    "restore_extra": {
+                                        "boundary_mode": {
+                                            "id": "obj-12"
+                                        },
+                                        "n_cohorts": {
+                                            "id": "obj-7"
+                                        },
+                                        "rules_deviation_1": {
+                                            "id": "obj-16"
+                                        },
+                                        "sensor_angle": {
+                                            "id": "obj-55"
+                                        },
+                                        "sensor_distance": {
+                                            "id": "obj-52"
+                                        },
+                                        "sensor_gain": {
+                                            "id": "obj-10"
+                                        }
+                                    },
+                                    "text": "autopattr",
+                                    "varname": "u703001565"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "slider.js",
+                                    "id": "obj-7",
+                                    "jsarguments": [ "n_cohorts" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 492.0, 377.0, 258.0, 56.0 ],
+                                    "textfile": {
+                                        "filename": "slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "n_cohorts"
+                                }
+                            },
                             {
                                 "box": {
                                     "border": 0,
@@ -615,14 +764,14 @@
                                     "parameter_enable": 0,
                                     "patching_rect": [ 38.0, 271.0, 286.5, 45.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 13.0, 154.0, 286.5, 45.0 ],
+                                    "presentation_rect": [ 13.0, 107.0, 286.5, 45.0 ],
                                     "textfile": {
                                         "filename": "slider.js",
                                         "flags": 0,
                                         "embed": 0,
                                         "autowatch": 1
                                     },
-                                    "varname": "sensor_angle[1]"
+                                    "varname": "sensor_angle"
                                 }
                             },
                             {
@@ -650,14 +799,14 @@
                                     "parameter_enable": 0,
                                     "patching_rect": [ 37.25, 318.0, 288.0, 46.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 13.0, 201.0, 286.5, 46.0 ],
+                                    "presentation_rect": [ 13.0, 154.0, 286.5, 46.0 ],
                                     "textfile": {
                                         "filename": "slider.js",
                                         "flags": 0,
                                         "embed": 0,
                                         "autowatch": 1
                                     },
-                                    "varname": "sensor_distance[1]"
+                                    "varname": "sensor_distance"
                                 }
                             },
                             {
@@ -675,7 +824,7 @@
                                 "box": {
                                     "border": 0,
                                     "embed": 0,
-                                    "filename": "_slider.js",
+                                    "filename": "slider.js",
                                     "id": "obj-10",
                                     "jsarguments": [ "sensor_gain" ],
                                     "maxclass": "v8ui",
@@ -685,9 +834,9 @@
                                     "parameter_enable": 0,
                                     "patching_rect": [ 38.0, 221.0, 286.5, 48.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 13.0, 104.0, 286.5, 48.0 ],
+                                    "presentation_rect": [ 13.0, 57.0, 286.5, 48.0 ],
                                     "textfile": {
-                                        "filename": "_slider.js",
+                                        "filename": "slider.js",
                                         "flags": 0,
                                         "embed": 0,
                                         "autowatch": 1
@@ -735,7 +884,7 @@
                                     "numoutlets": 0,
                                     "patching_rect": [ 38.0, 193.0, 87.0, 28.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 13.0, 57.0, 87.0, 28.0 ],
+                                    "presentation_rect": [ 13.0, 10.0, 87.0, 28.0 ],
                                     "text": "SENSORS",
                                     "textcolor": [ 0.34901960784313724, 0.34901960784313724, 0.34901960784313724, 1.0 ]
                                 }
@@ -792,30 +941,6 @@
                             },
                             {
                                 "box": {
-                                    "args": [ "rules_deviation_8" ],
-                                    "bgmode": 0,
-                                    "border": 0,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-39",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "s_slider.maxpat",
-                                    "numinlets": 0,
-                                    "numoutlets": 1,
-                                    "offset": [ 0.0, 0.0 ],
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 401.0, 934.0, 238.0, 20.0 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 742.0, 897.0, 238.0, 20.0 ],
-                                    "varname": "rules_deviation_8",
-                                    "viewvisibility": 1
-                                }
-                            },
-                            {
-                                "box": {
                                     "fontface": 0,
                                     "fontname": "Fira Mono",
                                     "fontsize": 18.5,
@@ -843,246 +968,6 @@
                                     "presentation": 1,
                                     "presentation_rect": [ 747.0, 718.0, 75.0, 21.0 ],
                                     "text": "DEVIATION"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "args": [ "rules_deviation_7" ],
-                                    "bgmode": 0,
-                                    "border": 0,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-34",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "s_slider.maxpat",
-                                    "numinlets": 0,
-                                    "numoutlets": 1,
-                                    "offset": [ 0.0, 0.0 ],
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 401.0, 912.0, 238.0, 20.0 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 742.0, 875.0, 238.0, 20.0 ],
-                                    "varname": "rules_deviation_7",
-                                    "viewvisibility": 1
-                                }
-                            },
-                            {
-                                "box": {
-                                    "args": [ "rules_deviation_6" ],
-                                    "bgmode": 0,
-                                    "border": 0,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-33",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "s_slider.maxpat",
-                                    "numinlets": 0,
-                                    "numoutlets": 1,
-                                    "offset": [ 0.0, 0.0 ],
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 401.0, 890.0, 238.0, 20.0 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 742.0, 853.0, 238.0, 20.0 ],
-                                    "varname": "rules_deviation_6",
-                                    "viewvisibility": 1
-                                }
-                            },
-                            {
-                                "box": {
-                                    "args": [ "rules_deviation_5" ],
-                                    "bgmode": 0,
-                                    "border": 0,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-32",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "s_slider.maxpat",
-                                    "numinlets": 0,
-                                    "numoutlets": 1,
-                                    "offset": [ 0.0, 0.0 ],
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 401.0, 868.0, 238.0, 20.0 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 742.0, 831.0, 238.0, 20.0 ],
-                                    "varname": "rules_deviation_5",
-                                    "viewvisibility": 1
-                                }
-                            },
-                            {
-                                "box": {
-                                    "args": [ "rules_deviation_4" ],
-                                    "bgmode": 0,
-                                    "border": 0,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-31",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "s_slider.maxpat",
-                                    "numinlets": 0,
-                                    "numoutlets": 1,
-                                    "offset": [ 0.0, 0.0 ],
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 401.0, 846.0, 238.0, 20.0 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 742.0, 809.0, 238.0, 20.0 ],
-                                    "varname": "rules_deviation_4",
-                                    "viewvisibility": 1
-                                }
-                            },
-                            {
-                                "box": {
-                                    "args": [ "rules_deviation_3" ],
-                                    "bgmode": 0,
-                                    "border": 0,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-30",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "s_slider.maxpat",
-                                    "numinlets": 0,
-                                    "numoutlets": 1,
-                                    "offset": [ 0.0, 0.0 ],
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 401.0, 824.0, 238.0, 20.0 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 742.0, 787.0, 238.0, 20.0 ],
-                                    "varname": "rules_deviation_3",
-                                    "viewvisibility": 1
-                                }
-                            },
-                            {
-                                "box": {
-                                    "args": [ "rules_deviation_2" ],
-                                    "bgmode": 0,
-                                    "border": 0,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-26",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "s_slider.maxpat",
-                                    "numinlets": 0,
-                                    "numoutlets": 1,
-                                    "offset": [ 0.0, 0.0 ],
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 401.0, 802.0, 238.0, 20.0 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 742.0, 765.0, 238.0, 20.0 ],
-                                    "varname": "rules_deviation_2",
-                                    "viewvisibility": 1
-                                }
-                            },
-                            {
-                                "box": {
-                                    "args": [ "rules_deviation_1" ],
-                                    "bgmode": 0,
-                                    "border": 0,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-25",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "s_slider.maxpat",
-                                    "numinlets": 0,
-                                    "numoutlets": 1,
-                                    "offset": [ 0.0, 0.0 ],
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 401.0, 780.0, 238.0, 20.0 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 742.0, 743.0, 238.0, 20.0 ],
-                                    "varname": "rules_deviation_1",
-                                    "viewvisibility": 1
-                                }
-                            },
-                            {
-                                "box": {
-                                    "args": [ "enable_tf" ],
-                                    "bgmode": 0,
-                                    "border": 0,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-6",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "s_toggle.maxpat",
-                                    "numinlets": 0,
-                                    "numoutlets": 1,
-                                    "offset": [ 0.0, 0.0 ],
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 38.0, 494.5, 238.0, 19.5 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 13.0, 359.0, 238.0, 19.5 ],
-                                    "varname": "enable_tf",
-                                    "viewvisibility": 1
-                                }
-                            },
-                            {
-                                "box": {
-                                    "args": [ "boundary_mode" ],
-                                    "bgmode": 0,
-                                    "border": 0,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-1",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "s_select.maxpat",
-                                    "numinlets": 0,
-                                    "numoutlets": 1,
-                                    "offset": [ 0.0, 0.0 ],
-                                    "outlettype": [ "int" ],
-                                    "patching_rect": [ 38.0, 572.0, 238.0, 19.0 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 13.0, 436.0, 238.0, 19.0 ],
-                                    "varname": "boundary_mode",
-                                    "viewvisibility": 1
-                                }
-                            },
-                            {
-                                "box": {
-                                    "args": [ "enable_global" ],
-                                    "bgmode": 0,
-                                    "border": 0,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-28",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "s_toggle.maxpat",
-                                    "numinlets": 0,
-                                    "numoutlets": 1,
-                                    "offset": [ 0.0, 0.0 ],
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 38.0, 473.0, 238.0, 19.5 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 13.0, 337.0, 238.0, 19.5 ],
-                                    "varname": "enable_global",
-                                    "viewvisibility": 1
                                 }
                             },
                             {
@@ -1139,60 +1024,12 @@
                             },
                             {
                                 "box": {
-                                    "args": [ "mutation" ],
-                                    "bgmode": 0,
-                                    "border": 0,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-12",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "s_slider.maxpat",
-                                    "numinlets": 0,
-                                    "numoutlets": 1,
-                                    "offset": [ 0.0, 0.0 ],
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 624.0, 688.0, 238.0, 20.0 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 965.0, 651.0, 238.0, 20.0 ],
-                                    "varname": "mutation",
-                                    "viewvisibility": 1
-                                }
-                            },
-                            {
-                                "box": {
-                                    "args": [ "n_cohorts" ],
-                                    "bgmode": 0,
-                                    "border": 0,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-11",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "s_slider.maxpat",
-                                    "numinlets": 0,
-                                    "numoutlets": 1,
-                                    "offset": [ 0.0, 0.0 ],
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 624.0, 666.0, 238.0, 20.0 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 965.0, 629.0, 238.0, 20.0 ],
-                                    "varname": "n_cohorts",
-                                    "viewvisibility": 1
-                                }
-                            },
-                            {
-                                "box": {
                                     "id": "obj-4",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 5,
                                     "outlettype": [ "dictionary", "", "", "", "" ],
-                                    "patching_rect": [ 1008.0, 111.0, 139.0, 22.0 ],
+                                    "patching_rect": [ 1008.0, 129.0, 139.0, 22.0 ],
                                     "saved_object_attributes": {
                                         "legacy": 0,
                                         "parameter_enable": 0,
@@ -1203,7 +1040,7 @@
                             },
                             {
                                 "box": {
-                                    "code": "{\r\n    \"data\": [\r\n        {\r\n            \"id\": \"n_cohorts\",\r\n            \"label\": \"nb of cohorts\",\r\n            \"min\": 1,\r\n            \"max\": 8,\r\n            \"send\": [ \"sim\", \"n_cohorts\" ]\r\n        },\r\n        {\r\n            \"id\": \"mutation\",\r\n            \"label\": \"mutation\",\r\n            \"min\": 0,\r\n            \"max\": 5,\r\n            \"send\": [ \"sim\", \"mutation\" ]\r\n        },\r\n        {\r\n            \"id\": \"sensor_gain\",\r\n            \"label\": \"gain\",\r\n            \"min\": 0,\r\n            \"max\": 50,\r\n            \"send\": [ \"sim\", \"sensor_gain\" ]\r\n        },\r\n        {\r\n            \"id\": \"sensor_angle\",\r\n            \"label\": \"angle\",\r\n            \"min\": 0,\r\n            \"max\": 1.57,\r\n            \"send\": [ \"sim\", \"sensor_angle\" ]\r\n        },\r\n        {\r\n            \"id\": \"sensor_distance\",\r\n            \"label\": \"distance\",\r\n            \"min\": 0,\r\n            \"max\": 5,\r\n            \"send\": [ \"sim\", \"sensor_distance\" ]\r\n        },\r\n        {\r\n            \"id\": \"global_force_mult\",\r\n            \"label\": \"global force\",\r\n            \"min\": 0,\r\n            \"max\": 5,\r\n            \"send\": [ \"sim\", \"global_force_mult\" ]\r\n        },\r\n        {\r\n            \"id\": \"axial_force\",\r\n            \"label\": \"axial\",\r\n            \"min\": 0,\r\n            \"max\": 5,\r\n            \"send\": [ \"sim\", \"axial_force\" ]\r\n        },\r\n        {\r\n            \"id\": \"lateral_force\",\r\n            \"label\": \"lateral\",\r\n            \"min\": 0,\r\n            \"max\": 5,\r\n            \"send\": [ \"sim\", \"lateral_force\" ]\r\n        },\r\n        {\r\n            \"id\": \"strafe_power\",\r\n            \"label\": \"strafe\",\r\n            \"min\": 0,\r\n            \"max\": 5,\r\n            \"send\": [ \"sim\", \"strafe_power\" ]\r\n        },\r\n        {\r\n            \"id\": \"drag\",\r\n            \"label\": \"drag\",\r\n            \"min\": 0,\r\n            \"max\": 1,\r\n            \"send\": [ \"sim\", \"drag\" ]\r\n        },\r\n        {\r\n            \"id\": \"hazard_rate\",\r\n            \"label\": \"respawn\",\r\n            \"min\": 0,\r\n            \"max\": 1,\r\n            \"send\": [ \"sim\", \"hazard_rate\" ]\r\n        },\r\n        {\r\n            \"id\": \"boundary_mode\",\r\n            \"label\": \"bounds behavior\",\r\n            \"min\": 0,\r\n            \"max\": 3,\r\n            \"items\": [ \"wrap\", \"bounce\" ],\r\n            \"send\": [ \"sim\", \"boundary_mode\" ],\r\n            \"default\": 1\r\n        },\r\n        {\r\n            \"id\": \"enable_global\",\r\n            \"label\": \"enable\",\r\n            \"min\": 0,\r\n            \"max\": 1,\r\n            \"send\": [ \"global\", \"enable_global\" ],\r\n            \"invisible\": 1\r\n        },\r\n        {\r\n            \"id\": \"enable_tf\",\r\n            \"label\": \"enable tf\",\r\n            \"min\": 0,\r\n            \"max\": 1,\r\n            \"send\": [ \"global\", \"enable_tf\" ],\r\n            \"invisible\": 1\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_1\",\r\n            \"label\": null,\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 1 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_2\",\r\n            \"label\": null,\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 2 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_3\",\r\n            \"label\": null,\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 3 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_4\",\r\n            \"label\": null,\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 4 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_5\",\r\n            \"label\": null,\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 5 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_6\",\r\n            \"label\": null,\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 6 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_7\",\r\n            \"label\": null,\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 7 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_8\",\r\n            \"label\": null,\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 8 ]\r\n        }\r\n    ]\r\n}",
+                                    "code": "{\r\n    \"data\": [\r\n        {\r\n            \"id\": \"n_cohorts\",\r\n            \"label\": \"nb of cohorts\",\r\n            \"min\": 1,\r\n            \"max\": 8,\r\n            \"is_int\": true,\r\n            \"send\": [ \"sim\", \"n_cohorts\" ]\r\n        },\r\n        {\r\n            \"id\": \"mutation\",\r\n            \"label\": \"mutation\",\r\n            \"min\": 0,\r\n            \"max\": 5,\r\n            \"send\": [ \"sim\", \"mutation\" ]\r\n        },\r\n        {\r\n            \"id\": \"sensor_gain\",\r\n            \"label\": \"gain\",\r\n            \"min\": 0,\r\n            \"max\": 50,\r\n            \"send\": [ \"sim\", \"sensor_gain\" ]\r\n        },\r\n        {\r\n            \"id\": \"sensor_angle\",\r\n            \"label\": \"angle\",\r\n            \"min\": 0,\r\n            \"max\": 1.57,\r\n            \"send\": [ \"sim\", \"sensor_angle\" ]\r\n        },\r\n        {\r\n            \"id\": \"sensor_distance\",\r\n            \"label\": \"distance\",\r\n            \"min\": 0,\r\n            \"max\": 5,\r\n            \"send\": [ \"sim\", \"sensor_distance\" ]\r\n        },\r\n        {\r\n            \"id\": \"global_force_mult\",\r\n            \"label\": \"global force\",\r\n            \"min\": 0,\r\n            \"max\": 5,\r\n            \"send\": [ \"sim\", \"global_force_mult\" ]\r\n        },\r\n        {\r\n            \"id\": \"axial_force\",\r\n            \"label\": \"axial\",\r\n            \"min\": 0,\r\n            \"max\": 5,\r\n            \"send\": [ \"sim\", \"axial_force\" ]\r\n        },\r\n        {\r\n            \"id\": \"lateral_force\",\r\n            \"label\": \"lateral\",\r\n            \"min\": 0,\r\n            \"max\": 5,\r\n            \"send\": [ \"sim\", \"lateral_force\" ]\r\n        },\r\n        {\r\n            \"id\": \"strafe_power\",\r\n            \"label\": \"strafe\",\r\n            \"min\": 0,\r\n            \"max\": 5,\r\n            \"send\": [ \"sim\", \"strafe_power\" ]\r\n        },\r\n        {\r\n            \"id\": \"drag\",\r\n            \"label\": \"drag\",\r\n            \"min\": 0,\r\n            \"max\": 1,\r\n            \"send\": [ \"sim\", \"drag\" ]\r\n        },\r\n        {\r\n            \"id\": \"hazard_rate\",\r\n            \"label\": \"respawn\",\r\n            \"min\": 0,\r\n            \"max\": 1,\r\n            \"send\": [ \"sim\", \"hazard_rate\" ]\r\n        },\r\n        {\r\n            \"id\": \"boundary_mode\",\r\n            \"label\": \"bounds behavior\",\r\n            \"min\": 0,\r\n            \"max\": 3,\r\n            \"items\": [ \"wrap\", \"bounce\" ],\r\n            \"send\": [ \"sim\", \"boundary_mode\" ],\r\n            \"default\": 1\r\n        },\r\n        {\r\n            \"id\": \"enable_global\",\r\n            \"label\": \"enable\",\r\n            \"min\": 0,\r\n            \"max\": 1,\r\n            \"send\": [ \"global\", \"enable_global\" ],\r\n            \"invisible\": 1\r\n        },\r\n        {\r\n            \"id\": \"enable_tf\",\r\n            \"label\": \"enable tf\",\r\n            \"min\": 0,\r\n            \"max\": 1,\r\n            \"send\": [ \"global\", \"enable_tf\" ],\r\n            \"invisible\": 1\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_1\",\r\n            \"label\": \"\",\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 1 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_2\",\r\n            \"label\": null,\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 2 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_3\",\r\n            \"label\": null,\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 3 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_4\",\r\n            \"label\": null,\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 4 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_5\",\r\n            \"label\": null,\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 5 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_6\",\r\n            \"label\": null,\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 6 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_7\",\r\n            \"label\": null,\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 7 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_8\",\r\n            \"label\": null,\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 8 ]\r\n        }\r\n    ]\r\n}",
                                     "fontface": 0,
                                     "fontname": "<Monospaced>",
                                     "fontsize": 12.0,
@@ -1212,7 +1049,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 5,
                                     "outlettype": [ "dictionary", "", "", "", "" ],
-                                    "patching_rect": [ 1008.0, 148.0, 348.0, 597.0 ],
+                                    "patching_rect": [ 1008.0, 166.0, 348.0, 597.0 ],
                                     "saved_object_attributes": {
                                         "legacy": 0,
                                         "name": "params",
@@ -3733,24 +3570,6 @@
                 }
             }
         ],
-        "parameters": {
-            "obj-100::obj-28::obj-3": [ "live.toggle", "live.toggle", 0 ],
-            "obj-100::obj-6::obj-3": [ "live.toggle[1]", "live.toggle", 0 ],
-            "parameterbanks": {
-                "0": {
-                    "index": 0,
-                    "name": "",
-                    "parameters": [ "-", "-", "-", "-", "-", "-", "-", "-" ],
-                    "buttons": [ "-", "-", "-", "-", "-", "-", "-", "-" ]
-                }
-            },
-            "parameter_overrides": {
-                "obj-100::obj-6::obj-3": {
-                    "parameter_longname": "live.toggle[1]"
-                }
-            },
-            "inherited_shortname": 1
-        },
         "autosave": 0
     }
 }

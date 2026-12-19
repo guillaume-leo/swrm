@@ -30,8 +30,8 @@ var hoverAnim = 0;
 var hoverTarget = 0;
 var hoverTimer = null;
 
-var unselectedColor = [0.4,0.4,0.4,1.0]
-var selectedColor= [0.1,0.1,0.1,1.0]
+var unselectedColor = [0.4, 0.4, 0.4, 1.0];
+var selectedColor = [0.1, 0.1, 0.1, 1.0];
 
 // ---------- palette ----------
 var COL = {
@@ -110,10 +110,20 @@ function animateHover() {
 // ---------- state ----------
 var ID = jsarguments.length > 1 ? String(jsarguments[1]) : null;
 var label = ID || "slider";
+
 var vmin = 0;
 var vmax = 1;
 var sendTo = null;
+
+// Public value (float or int)
 var value = 0;
+
+// Internal floating-point value
+// Keeps precision during drag, wheel and inertia.
+var rawValue = 0;
+
+// Integer mode
+var isInt = false;
 
 var selected = false;
 var editing = false;
@@ -122,6 +132,23 @@ var mode = null;
 var lastX = 0, lastY = 0;
 
 var w = 100, h = 40;
+
+// ---------- value handling ----------
+
+function normalizeValue(v) {
+    v = Number(v);
+
+    return isInt ? Math.round(v) : v;
+}
+
+function clampValue(v) {
+    return Math.max(vmin, Math.min(vmax, v));
+}
+
+function updateValue(v) {
+    rawValue = Number(v);
+    value = normalizeValue(rawValue);
+}
 
 // ---------- throttled redraw ----------
 var REDRAW_MS = 30;
@@ -156,7 +183,14 @@ function loadConfig() {
                 vmax = c.max !== undefined ? c.max : 1;
                 sendTo = c.send || null;
 
-                value = Math.max(vmin, Math.min(vmax, value));
+                // Integer mode from dict
+                isInt = c.is_int === 1;
+
+                // Keep internal precision
+                rawValue = clampValue(rawValue);
+
+                // Update public value
+                value = normalizeValue(rawValue);
 
                 requestRedraw();
                 return;
@@ -201,13 +235,14 @@ function sendOut() {
     outlet(0, value);
 
     if (sendTo && sendTo.length >= 2)
-        messnamed(sendTo[0], sendTo[1], value);
+        messnamed(sendTo[0], sendTo.slice(1), value);
     else if (sendTo && sendTo.length === 1)
         messnamed(sendTo[0], value);
 }
 
 function userSet(v) {
-    value = v;
+    updateValue(v);
+
     sendOut();
     notifyclients();
     requestRedraw();
@@ -219,7 +254,8 @@ function getvalueof() {
 }
 
 function setvalueof(v) {
-    value = Number(v);
+    updateValue(v);
+
     sendOut();
     requestRedraw();
 }
@@ -246,6 +282,9 @@ function trackRect() {
 var MAX_DECIMALS = 6;
 
 function fmt(v) {
+    if (isInt)
+        return String(Math.round(v));
+
     var t = v.toFixed(MAX_DECIMALS);
 
     if (t.indexOf(".") !== -1)
@@ -341,8 +380,17 @@ function paint() {
     else
         setCol(mixCol(COL.value, COL.valueSel, a));
 
-    mgraphics.move_to(w - VALUE_W - PAD, t.y + FONT_SIZE / 2 - 1);
+    // Vertical centering using actual font metrics
+    var fe = mgraphics.font_extents();
+    var baselineOffset = (fe[0] - fe[1]) / 2;
+
+    mgraphics.move_to(
+        w - VALUE_W - PAD,
+        t.y + baselineOffset
+    );
+
     mgraphics.show_text(txt);
+
 }
 
 // ---------- mouse ----------
@@ -355,6 +403,7 @@ function onidle(x, y) {
     if (!selected) {
         selected = true;
         setHover(true);
+        setcursor(4);
     }
 }
 
@@ -365,6 +414,7 @@ function onidleout() {
         mode = null;
         stopInertia();
         setHover(false);
+        setcursor(1);
     }
 }
 
@@ -402,13 +452,14 @@ function ondrag(x, y, button, mod1, shift) {
     if (mode === "slider") {
         // relative and BOUNDED
         var t = trackRect();
-        var v = value + (dx / t.w) * (vmax - vmin) * k;
 
-        userSet(Math.max(vmin, Math.min(vmax, v)));
+        var v = rawValue + (dx / t.w) * (vmax - vmin) * k;
+
+        userSet(clampValue(v));
 
     } else if (mode === "value") {
         // relative and UNBOUNDED
-        userSet(value + (-dy / 200) * (vmax - vmin) * k);
+        userSet(rawValue + (-dy / 200) * (vmax - vmin) * k);
     }
 }
 
@@ -431,10 +482,10 @@ function stopInertia() {
 }
 
 function applyDelta(dv, bounded) {
-    var v = value + dv;
+    var v = rawValue + dv;
 
     if (bounded) {
-        var c = Math.max(vmin, Math.min(vmax, v));
+        var c = clampValue(v);
 
         if (c !== v)
             vel = 0;
