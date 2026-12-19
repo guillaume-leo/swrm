@@ -1,4 +1,3 @@
-
 // Minimal slider for v8ui (mgraphics)
 // Usage : [v8ui @filename slider.js @arguments n_cohorts]
 
@@ -35,76 +34,74 @@ var selectedColor = [0.1, 0.1, 0.1, 1.0];
 
 // ---------- palette ----------
 var COL = {
-    bg:          [0.0, 0.0, 0.0, 0.0],
-    corner:      selectedColor,
-    label:       unselectedColor,
-    labelSel:    selectedColor,
-    track:       [0.88, 0.88, 0.86, 1],
-    fill:        unselectedColor,
-    fillSel:     selectedColor,
-    value:       unselectedColor,
-    valueSel:    selectedColor,
-    valueEdit:   [0.00, 0.00, 0.00, 1]
+  bg: [0.0, 0.0, 0.0, 0.0],
+  corner: selectedColor,
+  label: unselectedColor,
+  labelSel: selectedColor,
+  track: [0.88, 0.88, 0.86, 1],
+  fill: unselectedColor,
+  fillSel: selectedColor,
+  value: unselectedColor,
+  valueSel: selectedColor,
+  valueEdit: [0.0, 0.0, 0.0, 1],
 };
 
 function setCol(c) {
-    mgraphics.set_source_rgba(c[0], c[1], c[2], c[3]);
+  mgraphics.set_source_rgba(c[0], c[1], c[2], c[3]);
 }
 
 // ---------- color interpolation ----------
 function mixCol(a, b, t) {
-    return [
-        a[0] + (b[0] - a[0]) * t,
-        a[1] + (b[1] - a[1]) * t,
-        a[2] + (b[2] - a[2]) * t,
-        a[3] + (b[3] - a[3]) * t
-    ];
+  return [
+    a[0] + (b[0] - a[0]) * t,
+    a[1] + (b[1] - a[1]) * t,
+    a[2] + (b[2] - a[2]) * t,
+    a[3] + (b[3] - a[3]) * t,
+  ];
 }
 
 // ---------- hover animation ----------
 function setHover(state) {
-    var target = state ? 1 : 0;
+  var target = state ? 1 : 0;
 
-    if (hoverTarget === target) return;
+  if (hoverTarget === target) return;
 
-    hoverTarget = target;
+  hoverTarget = target;
 
-    animateHover();
+  animateHover();
 }
 
 function animateHover() {
+  if (hoverTimer !== null) {
+    clearTimeout(hoverTimer);
+    hoverTimer = null;
+  }
 
-    if (hoverTimer !== null) {
-        clearTimeout(hoverTimer);
-        hoverTimer = null;
+  var start = hoverAnim;
+  var target = hoverTarget;
+  var startTime = new Date().getTime();
+
+  function step() {
+    var elapsed = new Date().getTime() - startTime;
+    var t = Math.min(1, elapsed / HOVER_DURATION);
+
+    // Ease out cubic
+    var ease = 1 - Math.pow(1 - t, 3);
+
+    hoverAnim = start + (target - start) * ease;
+
+    requestRedraw();
+
+    if (t < 1) {
+      hoverTimer = setTimeout(step, 1000 / HOVER_FPS);
+    } else {
+      hoverAnim = target;
+      hoverTimer = null;
+      requestRedraw();
     }
+  }
 
-    var start = hoverAnim;
-    var target = hoverTarget;
-    var startTime = new Date().getTime();
-
-    function step() {
-
-        var elapsed = new Date().getTime() - startTime;
-        var t = Math.min(1, elapsed / HOVER_DURATION);
-
-        // Ease out cubic
-        var ease = 1 - Math.pow(1 - t, 3);
-
-        hoverAnim = start + (target - start) * ease;
-
-        requestRedraw();
-
-        if (t < 1) {
-            hoverTimer = setTimeout(step, 1000 / HOVER_FPS);
-        } else {
-            hoverAnim = target;
-            hoverTimer = null;
-            requestRedraw();
-        }
-    }
-
-    step();
+  step();
 }
 
 // ---------- state ----------
@@ -129,25 +126,27 @@ var selected = false;
 var editing = false;
 var buf = "";
 var mode = null;
-var lastX = 0, lastY = 0;
+var lastX = 0,
+  lastY = 0;
 
-var w = 100, h = 40;
+var w = 100,
+  h = 40;
 
 // ---------- value handling ----------
 
 function normalizeValue(v) {
-    v = Number(v);
+  v = Number(v);
 
-    return isInt ? Math.round(v) : v;
+  return isInt ? Math.round(v) : v;
 }
 
 function clampValue(v) {
-    return Math.max(vmin, Math.min(vmax, v));
+  return Math.max(vmin, Math.min(vmax, v));
 }
 
 function updateValue(v) {
-    rawValue = Number(v);
-    value = normalizeValue(rawValue);
+  rawValue = Number(v);
+  value = normalizeValue(rawValue);
 }
 
 // ---------- throttled redraw ----------
@@ -155,312 +154,321 @@ var REDRAW_MS = 30;
 var redrawPending = false;
 
 function requestRedraw() {
-    if (redrawPending) return;
+  if (redrawPending) return;
 
-    redrawPending = true;
+  redrawPending = true;
 
-    setTimeout(function () {
-        redrawPending = false;
-        mgraphics.redraw();
-    }, REDRAW_MS);
+  setTimeout(function () {
+    redrawPending = false;
+    mgraphics.redraw();
+  }, REDRAW_MS);
 }
 
 // ---------- config ----------
-function loadConfig() {
-    if (!ID) return;
+// The dict can be filled after this object is created (load order is not guaranteed),
+// so nothing is reported at startup. Loading is done in a deferred loadbang, with a
+// silent fallback on paint while unconfigured (e.g. object created by hand, where
+// loadbang never fires). The patch can also send "reload" once the dict is ready;
+// only that explicit call reports an error, because the dict must exist then.
+var configured = false;
 
-    try {
-        var d = new Dict(CONFIG_DICT);
-        var cfg = JSON.parse(d.stringify());
-        var list = cfg.data || [];
+// Returns true once the config for ID has been found and applied.
+function tryLoadConfig() {
+  if (!ID) {
+    configured = true;
+    return true;
+  }
 
-        for (var i = 0; i < list.length; i++) {
-            if (list[i].id === ID) {
-                var c = list[i];
+  try {
+    var s = new Dict(CONFIG_DICT).stringify();
+    if (!s) return false;
 
-                label = c.label !== undefined ? c.label : ID;
-                vmin = c.min !== undefined ? c.min : 0;
-                vmax = c.max !== undefined ? c.max : 1;
-                sendTo = c.send || null;
+    var list = JSON.parse(s).data || [];
 
-                // Integer mode from dict
-                isInt = c.is_int === 1;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === ID) {
+        var c = list[i];
 
-                // Keep internal precision
-                rawValue = clampValue(rawValue);
+        label = c.label !== undefined ? c.label : ID;
+        vmin = c.min !== undefined ? c.min : 0;
+        vmax = c.max !== undefined ? c.max : 1;
+        sendTo = c.send || null;
 
-                // Update public value
-                value = normalizeValue(rawValue);
+        // Integer mode from dict
+        isInt = c.is_int === 1;
 
-                requestRedraw();
-                return;
-            }
-        }
+        // Keep internal precision
+        rawValue = clampValue(rawValue);
 
-        error("slider: id '" + ID + "' not found in dict '" + CONFIG_DICT + "'\n");
+        // Update public value
+        value = normalizeValue(rawValue);
 
-    } catch (e) {
-        error("slider: could not read dict '" + CONFIG_DICT + "' (" + e + ")\n");
+        configured = true;
+        requestRedraw();
+        return true;
+      }
     }
+  } catch (e) {
+    // dict not ready yet
+  }
+
+  return false;
+}
+
+function loadConfig(strict) {
+  configured = false;
+
+  if (tryLoadConfig()) return;
+
+  if (strict)
+    error("slider: id '" + ID + "' not found in dict '" + CONFIG_DICT + "'\n");
 }
 
 // scripting name = ID
 var varnameSet = false;
 
 function ensureVarname() {
-    if (varnameSet || !ID) return;
+  if (varnameSet || !ID) return;
 
-    try {
-        if (this.box.varname !== ID) this.box.varname = ID;
-        varnameSet = true;
-    } catch (e) {}
+  try {
+    if (this.box.varname !== ID) this.box.varname = ID;
+    varnameSet = true;
+  } catch (e) {}
 }
 
-loadConfig();
-ensureVarname();
+// Initialization happens in loadbang, deferred like [loadbang] -> [deferlow]:
+// the config is read once the current load pass is over, so the other objects
+// of the patch have had time to fill the dict.
+var DEFER_MS = 0;
 
 function loadbang() {
-    ensureVarname();
+  ensureVarname();
+  setTimeout(function () {
     loadConfig();
+  }, DEFER_MS);
 }
 
 function reload() {
-    varnameSet = false;
-    ensureVarname();
-    loadConfig();
+  varnameSet = false;
+  ensureVarname();
+  loadConfig(true);
 }
 
 // ---------- output ----------
 function sendOut() {
-    outlet(0, value);
+  outlet(0, value);
 
-    if (sendTo && sendTo.length >= 2)
-        messnamed(sendTo[0], sendTo.slice(1), value);
-    else if (sendTo && sendTo.length === 1)
-        messnamed(sendTo[0], value);
+  if (sendTo && sendTo.length >= 2)
+    messnamed(sendTo[0], sendTo.slice(1), value);
+  else if (sendTo && sendTo.length === 1) messnamed(sendTo[0], value);
 }
 
 function userSet(v) {
-    updateValue(v);
+  updateValue(v);
 
-    sendOut();
-    notifyclients();
-    requestRedraw();
+  sendOut();
+  notifyclients();
+  requestRedraw();
 }
 
 // ---------- pattr / pattrstorage ----------
 function getvalueof() {
-    return value;
+  return value;
 }
 
 function setvalueof(v) {
-    updateValue(v);
+  updateValue(v);
 
-    sendOut();
-    requestRedraw();
+  sendOut();
+  requestRedraw();
 }
 
 // ---------- messages from the patch ----------
 function msg_float(v) {
-    userSet(v);
+  userSet(v);
 }
 
 function msg_int(v) {
-    userSet(v);
+  userSet(v);
 }
 
 // ---------- drawing ----------
 function trackRect() {
-    return {
-        x: PAD,
-        y: h * 0.68,
-        w: Math.max(1, w - VALUE_W - PAD * 3),
-        h: TRACK_H
-    };
+  return {
+    x: PAD,
+    y: h * 0.68,
+    w: Math.max(1, w - VALUE_W - PAD * 3),
+    h: TRACK_H,
+  };
 }
 
 var MAX_DECIMALS = 6;
 
 function fmt(v) {
-    if (isInt)
-        return String(Math.round(v));
+  if (isInt) return String(Math.round(v));
 
-    var t = v.toFixed(MAX_DECIMALS);
+  var t = v.toFixed(MAX_DECIMALS);
 
-    if (t.indexOf(".") !== -1)
-        t = t.replace(/0+$/, "").replace(/\.$/, "");
+  if (t.indexOf(".") !== -1) t = t.replace(/0+$/, "").replace(/\.$/, "");
 
-    return t === "-0" ? "0" : t;
+  return t === "-0" ? "0" : t;
 }
 
 function roundedBar(x, y, bw, bh, r) {
-    if (bw <= 0) return;
+  if (bw <= 0) return;
 
-    r = Math.min(r, bh / 2, bw / 2);
+  r = Math.min(r, bh / 2, bw / 2);
 
-    mgraphics.rectangle_rounded(x, y, bw, bh, r * 2, r * 2);
+  mgraphics.rectangle_rounded(x, y, bw, bh, r * 2, r * 2);
 }
 
 function paint() {
-    ensureVarname();
+  if (!configured) tryLoadConfig();
+  ensureVarname();
 
-    w = mgraphics.size[0];
-    h = mgraphics.size[1];
+  w = mgraphics.size[0];
+  h = mgraphics.size[1];
 
-    var t = trackRect();
-    var norm = Math.max(0, Math.min(1, (value - vmin) / (vmax - vmin)));
+  var t = trackRect();
+  var norm = Math.max(0, Math.min(1, (value - vmin) / (vmax - vmin)));
 
-    var a = hoverAnim;
+  var a = hoverAnim;
 
-    // background
-    setCol(COL.bg);
-    mgraphics.rectangle(0, 0, w, h);
-    mgraphics.fill();
+  // background
+  setCol(COL.bg);
+  mgraphics.rectangle(0, 0, w, h);
+  mgraphics.fill();
 
-    // animated corner marks
-    if (a > 0.001) {
+  // animated corner marks
+  if (a > 0.001) {
+    var L = CORNER_LEN * a;
 
-        var L = CORNER_LEN * a;
+    mgraphics.set_line_width(1);
 
-        mgraphics.set_line_width(1);
+    setCol([COL.corner[0], COL.corner[1], COL.corner[2], COL.corner[3] * a]);
 
-        setCol([
-            COL.corner[0],
-            COL.corner[1],
-            COL.corner[2],
-            COL.corner[3] * a
-        ]);
+    // top-left
+    mgraphics.move_to(0.5, L);
+    mgraphics.line_to(0.5, 0.5);
+    mgraphics.line_to(L, 0.5);
 
-        // top-left
-        mgraphics.move_to(0.5, L);
-        mgraphics.line_to(0.5, 0.5);
-        mgraphics.line_to(L, 0.5);
+    // top-right
+    mgraphics.move_to(w - L, 0.5);
+    mgraphics.line_to(w - 0.5, 0.5);
+    mgraphics.line_to(w - 0.5, L);
 
-        // top-right
-        mgraphics.move_to(w - L, 0.5);
-        mgraphics.line_to(w - 0.5, 0.5);
-        mgraphics.line_to(w - 0.5, L);
+    // bottom-right
+    mgraphics.move_to(w - 0.5, h - L);
+    mgraphics.line_to(w - 0.5, h - 0.5);
+    mgraphics.line_to(w - L, h - 0.5);
 
-        // bottom-right
-        mgraphics.move_to(w - 0.5, h - L);
-        mgraphics.line_to(w - 0.5, h - 0.5);
-        mgraphics.line_to(w - L, h - 0.5);
+    // bottom-left
+    mgraphics.move_to(L, h - 0.5);
+    mgraphics.line_to(0.5, h - 0.5);
+    mgraphics.line_to(0.5, h - L);
 
-        // bottom-left
-        mgraphics.move_to(L, h - 0.5);
-        mgraphics.line_to(0.5, h - 0.5);
-        mgraphics.line_to(0.5, h - L);
+    mgraphics.stroke();
+  }
 
-        mgraphics.stroke();
-    }
+  mgraphics.select_font_face(FONT);
+  mgraphics.set_font_size(FONT_SIZE);
 
-    mgraphics.select_font_face(FONT);
-    mgraphics.set_font_size(FONT_SIZE);
+  // animated label
+  setCol(mixCol(COL.label, COL.labelSel, a));
+  mgraphics.move_to(PAD, FONT_SIZE + 3);
+  mgraphics.show_text(String(label));
 
-    // animated label
-    setCol(mixCol(COL.label, COL.labelSel, a));
-    mgraphics.move_to(PAD, FONT_SIZE + 3);
-    mgraphics.show_text(String(label));
+  // track
+  setCol(COL.track);
+  roundedBar(t.x, t.y - t.h / 2, t.w, t.h, TRACK_RADIUS);
+  mgraphics.fill();
 
-    // track
-    setCol(COL.track);
-    roundedBar(t.x, t.y - t.h / 2, t.w, t.h, TRACK_RADIUS);
-    mgraphics.fill();
+  // animated fill
+  setCol(mixCol(COL.fill, COL.fillSel, a));
+  roundedBar(t.x, t.y - t.h / 2, t.w * norm, t.h, TRACK_RADIUS);
+  mgraphics.fill();
 
-    // animated fill
-    setCol(mixCol(COL.fill, COL.fillSel, a));
-    roundedBar(t.x, t.y - t.h / 2, t.w * norm, t.h, TRACK_RADIUS);
-    mgraphics.fill();
+  // animated value
+  var txt = editing ? buf + "_" : fmt(value);
 
-    // animated value
-    var txt = editing ? buf + "_" : fmt(value);
+  if (editing) setCol(COL.valueEdit);
+  else setCol(mixCol(COL.value, COL.valueSel, a));
 
-    if (editing)
-        setCol(COL.valueEdit);
-    else
-        setCol(mixCol(COL.value, COL.valueSel, a));
+  // Vertical centering using actual font metrics
+  var fe = mgraphics.font_extents();
+  var baselineOffset = (fe[0] - fe[1]) / 2;
 
-    // Vertical centering using actual font metrics
-    var fe = mgraphics.font_extents();
-    var baselineOffset = (fe[0] - fe[1]) / 2;
+  mgraphics.move_to(w - VALUE_W - PAD, t.y + baselineOffset);
 
-    mgraphics.move_to(
-        w - VALUE_W - PAD,
-        t.y + baselineOffset
-    );
-
-    mgraphics.show_text(txt);
-
+  mgraphics.show_text(txt);
 }
 
 // ---------- mouse ----------
 function inValueZone(x) {
-    return x >= w - VALUE_W - PAD;
+  return x >= w - VALUE_W - PAD;
 }
 
 // hover enter
 function onidle(x, y) {
-    if (!selected) {
-        selected = true;
-        setHover(true);
-        setcursor(4);
-    }
+  if (!selected) {
+    selected = true;
+    setHover(true);
+    setcursor(4);
+  }
 }
 
 // hover exit
 function onidleout() {
-    if (selected) {
-        selected = false;
-        mode = null;
-        stopInertia();
-        setHover(false);
-        setcursor(1);
-    }
+  if (selected) {
+    selected = false;
+    mode = null;
+    stopInertia();
+    setHover(false);
+    setcursor(1);
+  }
 }
 
 // click: interaction only
 function onclick(x, y) {
-    stopInertia();
+  stopInertia();
 
-    if (editing && !inValueZone(x))
-        commitEdit();
+  if (editing && !inValueZone(x)) commitEdit();
 
-    lastX = x;
-    lastY = y;
+  lastX = x;
+  lastY = y;
 
-    mode = inValueZone(x) ? "value" : "slider";
+  mode = inValueZone(x) ? "value" : "slider";
 
-    requestRedraw();
+  requestRedraw();
 }
 
 function ondrag(x, y, button, mod1, shift) {
-    if (!button) {
-        mode = null;
-        return;
-    }
+  if (!button) {
+    mode = null;
+    return;
+  }
 
-    var dx = x - lastX;
-    var dy = y - lastY;
+  var dx = x - lastX;
+  var dy = y - lastY;
 
-    lastX = x;
-    lastY = y;
+  lastX = x;
+  lastY = y;
 
-    if (editing) return;
+  if (editing) return;
 
-    var k = shift ? FINE : 1;
+  var k = shift ? FINE : 1;
 
-    if (mode === "slider") {
-        // relative and BOUNDED
-        var t = trackRect();
+  if (mode === "slider") {
+    // relative and BOUNDED
+    var t = trackRect();
 
-        var v = rawValue + (dx / t.w) * (vmax - vmin) * k;
+    var v = rawValue + (dx / t.w) * (vmax - vmin) * k;
 
-        userSet(clampValue(v));
-
-    } else if (mode === "value") {
-        // relative and UNBOUNDED
-        userSet(rawValue + (-dy / 200) * (vmax - vmin) * k);
-    }
+    userSet(clampValue(v));
+  } else if (mode === "value") {
+    // relative and UNBOUNDED
+    userSet(rawValue + (-dy / 200) * (vmax - vmin) * k);
+  }
 }
 
 // ---------- scroll (with inertia) ----------
@@ -473,151 +481,144 @@ var velBounded = true;
 var tickTimer = null;
 
 function stopInertia() {
-    vel = 0;
+  vel = 0;
 
-    if (tickTimer !== null) {
-        clearTimeout(tickTimer);
-        tickTimer = null;
-    }
+  if (tickTimer !== null) {
+    clearTimeout(tickTimer);
+    tickTimer = null;
+  }
 }
 
 function applyDelta(dv, bounded) {
-    var v = rawValue + dv;
+  var v = rawValue + dv;
 
-    if (bounded) {
-        var c = clampValue(v);
+  if (bounded) {
+    var c = clampValue(v);
 
-        if (c !== v)
-            vel = 0;
+    if (c !== v) vel = 0;
 
-        v = c;
-    }
+    v = c;
+  }
 
-    userSet(v);
+  userSet(v);
 }
 
 function tick() {
-    tickTimer = null;
+  tickTimer = null;
 
-    if (!selected || editing) {
-        vel = 0;
-        return;
-    }
+  if (!selected || editing) {
+    vel = 0;
+    return;
+  }
 
-    var step = vel * (1 - INERTIA_DECAY);
+  var step = vel * (1 - INERTIA_DECAY);
 
-    vel -= step;
+  vel -= step;
 
-    applyDelta(step, velBounded);
+  applyDelta(step, velBounded);
 
-    if (Math.abs(vel) > Math.abs(vmax - vmin) * 1e-6)
-        tickTimer = setTimeout(tick, TICK_MS);
-    else
-        vel = 0;
+  if (Math.abs(vel) > Math.abs(vmax - vmin) * 1e-6)
+    tickTimer = setTimeout(tick, TICK_MS);
+  else vel = 0;
 }
 
 function onwheel(x, y, scrollx, scrolly, mod1, shift) {
-    if (!selected || editing) return;
+  if (!selected || editing) return;
 
-    var d = scrolly !== 0 ? scrolly : scrollx;
+  var d = scrolly !== 0 ? scrolly : scrollx;
 
-    if (!d) return;
+  if (!d) return;
 
-    var k = shift ? WHEEL_FINE : 1;
-    var dv = d * WHEEL_STEP * (vmax - vmin) * k;
-    var bounded = !inValueZone(x);
+  var k = shift ? WHEEL_FINE : 1;
+  var dv = d * WHEEL_STEP * (vmax - vmin) * k;
+  var bounded = !inValueZone(x);
 
-    if (!INERTIA) {
-        applyDelta(dv, bounded);
-        return;
-    }
+  if (!INERTIA) {
+    applyDelta(dv, bounded);
+    return;
+  }
 
-    velBounded = bounded;
-    vel += dv;
+  velBounded = bounded;
+  vel += dv;
 
-    if (tickTimer === null)
-        tickTimer = setTimeout(tick, TICK_MS);
+  if (tickTimer === null) tickTimer = setTimeout(tick, TICK_MS);
 }
 
 // ---------- focus ----------
 function onfocus() {
-    selected = true;
-    setHover(true);
+  selected = true;
+  setHover(true);
 }
 
 function onblur() {
-    stopInertia();
+  stopInertia();
 
-    if (editing)
-        commitEdit();
+  if (editing) commitEdit();
 
-    selected = false;
-    mode = null;
+  selected = false;
+  mode = null;
 
-    setHover(false);
+  setHover(false);
 }
 
 // ---------- keyboard ----------
 function commitEdit() {
-    var v = parseFloat(buf);
+  var v = parseFloat(buf);
 
-    editing = false;
-    buf = "";
+  editing = false;
+  buf = "";
 
-    if (!isNaN(v))
-        userSet(v);
-    else
-        requestRedraw();
+  if (!isNaN(v)) userSet(v);
+  else requestRedraw();
 }
 
 function cancelEdit() {
-    editing = false;
-    buf = "";
-    requestRedraw();
+  editing = false;
+  buf = "";
+  requestRedraw();
 }
 
 function onkeydown(keycode, textcharacter) {
-    if (!selected) return 0;
+  if (!selected) return 0;
 
-    var c = textcharacter > 0 ? String.fromCharCode(textcharacter) : "";
-    var isNumChar = "0123456789.-".indexOf(c) !== -1 && c !== "";
+  var c = textcharacter > 0 ? String.fromCharCode(textcharacter) : "";
+  var isNumChar = "0123456789.-".indexOf(c) !== -1 && c !== "";
 
-    if (!editing) {
-        // typing a numeric character starts the edit
-        if (isNumChar) {
-            editing = true;
-            buf = c;
-            requestRedraw();
-            return 1;
-        }
-
-        return 0;
-    }
-
-    if (keycode === 13 || textcharacter === 13 || textcharacter === 10) {
-        commitEdit();
-        return 1;
-    }
-
-    if (keycode === 27 || textcharacter === 27) {
-        cancelEdit();
-        return 1;
-    }
-
-    if (keycode === 8 || textcharacter === 8 || textcharacter === 127) {
-        buf = buf.slice(0, -1);
-
-        if (buf === "")
-            editing = false;
-
-        requestRedraw();
-        return 1;
-    }
-
+  if (!editing) {
+    // typing a numeric character starts the edit
     if (isNumChar) {
-        buf += c;
-        requestRedraw();
+      editing = true;
+      buf = c;
+      requestRedraw();
+      return 1;
     }
 
+    return 0;
+  }
+
+  if (keycode === 13 || textcharacter === 13 || textcharacter === 10) {
+    commitEdit();
     return 1;
+  }
+
+  if (keycode === 27 || textcharacter === 27) {
+    cancelEdit();
+    return 1;
+  }
+
+  if (keycode === 8 || textcharacter === 8 || textcharacter === 127) {
+    buf = buf.slice(0, -1);
+
+    if (buf === "") editing = false;
+
+    requestRedraw();
+    return 1;
+  }
+
+  if (isNumChar) {
+    buf += c;
+    requestRedraw();
+  }
+
+  return 1;
 }

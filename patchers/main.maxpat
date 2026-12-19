@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 134.0, 134.0, 1487.0, 921.0 ],
+        "rect": [ 134.0, 134.0, 1122.0, 921.0 ],
         "showontab": 1,
         "boxes": [
             {
@@ -598,7 +598,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 134.0, 160.0, 1487.0, 895.0 ],
+                        "rect": [ 134.0, 160.0, 1122.0, 895.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
@@ -698,11 +698,11 @@
                                     "patching_rect": [ 642.0, 516.0, 56.0, 22.0 ],
                                     "restore": {
                                         "boundary_mode": [ 0 ],
-                                        "n_cohorts": [ 1 ],
-                                        "rules_deviation_1": [ -0.006194183259131783 ],
-                                        "sensor_angle": [ 0.17046613027104598 ],
-                                        "sensor_distance": [ 0 ],
-                                        "sensor_gain": [ 44.663913436471525 ]
+                                        "n_cohorts": [ 3 ],
+                                        "rules_deviation_1": [ 0 ],
+                                        "sensor_angle": [ 0 ],
+                                        "sensor_distance": [ 4.738279394010949 ],
+                                        "sensor_gain": [ 25.766231920905387 ]
                                     },
                                     "restore_extra": {
                                         "boundary_mode": {

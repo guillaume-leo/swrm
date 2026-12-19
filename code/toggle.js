@@ -1,4 +1,3 @@
-
 // Minimal toggle for Max v8ui (mgraphics)
 // Usage: [v8ui @filename toggle.js @arguments enable_global]
 
@@ -32,33 +31,31 @@ var unselectedColor = [0.4, 0.4, 0.4, 1.0];
 var selectedColor = [0.1, 0.1, 0.1, 1.0];
 
 var COL = {
-    bg: [0, 0, 0, 0],
-    corner: selectedColor,
-    label: unselectedColor,
-    labelSel: selectedColor,
-    active: selectedColor,
-    inactive: unselectedColor,
-    indicator: selectedColor
+  bg: [0, 0, 0, 0],
+  corner: selectedColor,
+  label: unselectedColor,
+  labelSel: selectedColor,
+  active: selectedColor,
+  inactive: unselectedColor,
+  indicator: selectedColor,
 };
 
 function setCol(c) {
-    mgraphics.set_source_rgba(c[0], c[1], c[2], c[3]);
+  mgraphics.set_source_rgba(c[0], c[1], c[2], c[3]);
 }
 
 function mixCol(a, b, t) {
-    return [
-        a[0] + (b[0] - a[0]) * t,
-        a[1] + (b[1] - a[1]) * t,
-        a[2] + (b[2] - a[2]) * t,
-        a[3] + (b[3] - a[3]) * t
-    ];
+  return [
+    a[0] + (b[0] - a[0]) * t,
+    a[1] + (b[1] - a[1]) * t,
+    a[2] + (b[2] - a[2]) * t,
+    a[3] + (b[3] - a[3]) * t,
+  ];
 }
 
 // ---------- state ----------
 
-var ID = jsarguments.length > 1
-    ? String(jsarguments[1])
-    : null;
+var ID = jsarguments.length > 1 ? String(jsarguments[1]) : null;
 
 var label = ID || "toggle";
 var sendTo = null;
@@ -77,14 +74,14 @@ var configLoaded = false;
 var redrawPending = false;
 
 function requestRedraw() {
-    if (redrawPending) return;
+  if (redrawPending) return;
 
-    redrawPending = true;
+  redrawPending = true;
 
-    setTimeout(function () {
-        redrawPending = false;
-        mgraphics.redraw();
-    }, REDRAW_MS);
+  setTimeout(function () {
+    redrawPending = false;
+    mgraphics.redraw();
+  }, REDRAW_MS);
 }
 
 // ---------- hover animation ----------
@@ -94,367 +91,352 @@ var hoverTarget = 0;
 var hoverTimer = null;
 
 function setHover(state) {
-    var target = state ? 1 : 0;
+  var target = state ? 1 : 0;
 
-    if (hoverTarget === target) return;
+  if (hoverTarget === target) return;
 
-    hoverTarget = target;
-    animateHover();
+  hoverTarget = target;
+  animateHover();
 }
 
 function animateHover() {
-    if (hoverTimer !== null) {
-        clearTimeout(hoverTimer);
-        hoverTimer = null;
+  if (hoverTimer !== null) {
+    clearTimeout(hoverTimer);
+    hoverTimer = null;
+  }
+
+  var start = hoverAnim;
+  var target = hoverTarget;
+  var startTime = new Date().getTime();
+
+  function step() {
+    var elapsed = new Date().getTime() - startTime;
+    var t = Math.min(1, elapsed / HOVER_DURATION);
+    var ease = 1 - Math.pow(1 - t, 3);
+
+    hoverAnim = start + (target - start) * ease;
+
+    requestRedraw();
+
+    if (t < 1) {
+      hoverTimer = setTimeout(step, 1000 / HOVER_FPS);
+    } else {
+      hoverAnim = target;
+      hoverTimer = null;
+      requestRedraw();
     }
+  }
 
-    var start = hoverAnim;
-    var target = hoverTarget;
-    var startTime = new Date().getTime();
-
-    function step() {
-        var elapsed = new Date().getTime() - startTime;
-        var t = Math.min(1, elapsed / HOVER_DURATION);
-        var ease = 1 - Math.pow(1 - t, 3);
-
-        hoverAnim = start + (target - start) * ease;
-
-        requestRedraw();
-
-        if (t < 1) {
-            hoverTimer = setTimeout(step, 1000 / HOVER_FPS);
-        } else {
-            hoverAnim = target;
-            hoverTimer = null;
-            requestRedraw();
-        }
-    }
-
-    step();
+  step();
 }
 
 // ---------- value ----------
 
 function normalizeValue(v) {
-    return Number(v) >= 0.5 ? 1 : 0;
+  return Number(v) >= 0.5 ? 1 : 0;
 }
 
 function updateValue(v) {
-    value = normalizeValue(v);
-    requestRedraw();
+  value = normalizeValue(v);
+  requestRedraw();
 }
 
 function getvalueof() {
-    return value;
+  return value;
 }
 
 function setvalueof(v) {
-    updateValue(v);
-}
-
-// ---------- config ----------
-
-function loadConfig() {
-    if (!ID) return;
-
-    try {
-        var d = new Dict(CONFIG_DICT);
-        var cfg = JSON.parse(d.stringify());
-        var list = cfg.data || [];
-
-        for (var i = 0; i < list.length; i++) {
-            if (String(list[i].id) === ID) {
-                var c = list[i];
-
-                label = c.label !== undefined
-                    ? String(c.label)
-                    : ID;
-
-                sendTo = c.send || null;
-
-                presetInvisible =
-                    c.invisible === 1 ||
-                    c.invisible === true ||
-                    c.invisible === "1";
-
-                if (c.default !== undefined) {
-                    value = normalizeValue(c.default);
-                }
-
-                configLoaded = true;
-
-                requestRedraw();
-                return;
-            }
-        }
-
-        error(
-            "toggle: id '" + ID +
-            "' not found in dict '" +
-            CONFIG_DICT + "'\n"
-        );
-
-    } catch (e) {
-        error(
-            "toggle: could not read dict '" +
-            CONFIG_DICT + "' (" + e + ")\n"
-        );
-    }
+  updateValue(v);
 }
 
 // ---------- scripting name ----------
+// Depends on the config (invisible flag), so it is only set once the config is loaded.
 
 var varnameSet = false;
 
 function ensureVarname() {
-    if (varnameSet || !ID) return;
+  if (varnameSet || !ID || !configLoaded) return;
 
-    try {
-        if (presetInvisible) {
-            this.box.varname = "";
-        } else {
-            this.box.varname = ID;
+  try {
+    this.box.varname = presetInvisible ? "" : ID;
+    varnameSet = true;
+  } catch (e) {
+    // object not ready yet, retried on next paint
+  }
+}
+
+// ---------- config ----------
+// The dict can be filled after this object is created (load order is not guaranteed),
+// so nothing is reported at startup. Loading is done in a deferred loadbang, with a
+// silent fallback on paint while unconfigured (e.g. object created by hand, where
+// loadbang never fires). The patch can also send "reload" once the dict is ready;
+// only that explicit call reports an error, because the dict must exist then.
+
+// Returns true once the config for ID has been found and applied.
+function tryLoadConfig() {
+  if (!ID) {
+    configLoaded = true;
+    return true;
+  }
+
+  try {
+    var s = new Dict(CONFIG_DICT).stringify();
+    if (!s) return false;
+
+    var list = JSON.parse(s).data || [];
+
+    for (var i = 0; i < list.length; i++) {
+      if (String(list[i].id) === ID) {
+        var c = list[i];
+
+        label = c.label !== undefined ? String(c.label) : ID;
+
+        sendTo = c.send || null;
+
+        presetInvisible =
+          c.invisible === 1 || c.invisible === true || c.invisible === "1";
+
+        if (c.default !== undefined) {
+          value = normalizeValue(c.default);
         }
 
-        varnameSet = true;
+        configLoaded = true;
+        varnameSet = false;
+        ensureVarname();
 
-    } catch (e) {
-        error("toggle: could not set varname (" + e + ")\n");
+        requestRedraw();
+        return true;
+      }
     }
+  } catch (e) {
+    // dict not ready yet
+  }
+
+  return false;
+}
+
+function loadConfig(strict) {
+  configLoaded = false;
+
+  if (tryLoadConfig()) return;
+
+  if (strict) {
+    error("toggle: id '" + ID + "' not found in dict '" + CONFIG_DICT + "'\n");
+  }
 }
 
 // ---------- initialization ----------
+// Initialization happens in loadbang, deferred like [loadbang] -> [deferlow]:
+// the config is read once the current load pass is over, so the other objects
+// of the patch have had time to fill the dict.
 
-loadConfig();
-ensureVarname();
+var DEFER_MS = 0;
 
 function loadbang() {
+  setTimeout(function () {
     loadConfig();
-
-    varnameSet = false;
-    ensureVarname();
+  }, DEFER_MS);
 }
 
 function reload() {
-    configLoaded = false;
-    varnameSet = false;
-
-    loadConfig();
-    ensureVarname();
+  varnameSet = false;
+  loadConfig(true);
 }
 
 // ---------- output ----------
 
 function sendOut() {
-    outlet(0, value);
+  outlet(0, value);
 
-    if (sendTo && sendTo.length >= 2) {
-        messnamed(sendTo[0], sendTo[1], value);
-    } else if (sendTo && sendTo.length === 1) {
-        messnamed(sendTo[0], value);
-    }
+  if (sendTo && sendTo.length >= 2) {
+    messnamed(sendTo[0], sendTo[1], value);
+  } else if (sendTo && sendTo.length === 1) {
+    messnamed(sendTo[0], value);
+  }
 }
 
 function userSet(v) {
-    updateValue(v);
-    sendOut();
+  updateValue(v);
+  sendOut();
 
-    if (typeof notifyclients === "function") {
-        notifyclients();
-    }
+  if (typeof notifyclients === "function") {
+    notifyclients();
+  }
 }
 
 // ---------- messages ----------
 
 function msg_int(v) {
-    userSet(v);
+  userSet(v);
 }
 
 function msg_float(v) {
-    userSet(v);
+  userSet(v);
 }
 
 function set(v) {
-    // Silent update from patch
-    updateValue(v);
+  // Silent update from patch
+  updateValue(v);
 }
 
 function bang() {
-    sendOut();
+  sendOut();
 }
 
 // ---------- drawing ----------
 
 function paint() {
-    w = mgraphics.size[0];
-    h = mgraphics.size[1];
+  if (!configLoaded) tryLoadConfig();
+  ensureVarname();
 
-    var a = hoverAnim;
+  w = mgraphics.size[0];
+  h = mgraphics.size[1];
 
-    // Background
-    setCol(COL.bg);
-    mgraphics.rectangle(0, 0, w, h);
-    mgraphics.fill();
+  var a = hoverAnim;
 
-    // Animated corner marks
-    if (a > 0.001) {
-        var L = CORNER_LEN * a;
+  // Background
+  setCol(COL.bg);
+  mgraphics.rectangle(0, 0, w, h);
+  mgraphics.fill();
 
-        mgraphics.set_line_width(1);
+  // Animated corner marks
+  if (a > 0.001) {
+    var L = CORNER_LEN * a;
 
-        setCol([
-            COL.corner[0],
-            COL.corner[1],
-            COL.corner[2],
-            COL.corner[3] * a
-        ]);
+    mgraphics.set_line_width(1);
 
-        mgraphics.move_to(0.5, L);
-        mgraphics.line_to(0.5, 0.5);
-        mgraphics.line_to(L, 0.5);
+    setCol([COL.corner[0], COL.corner[1], COL.corner[2], COL.corner[3] * a]);
 
-        mgraphics.move_to(w - L, 0.5);
-        mgraphics.line_to(w - 0.5, 0.5);
-        mgraphics.line_to(w - 0.5, L);
+    mgraphics.move_to(0.5, L);
+    mgraphics.line_to(0.5, 0.5);
+    mgraphics.line_to(L, 0.5);
 
-        mgraphics.move_to(w - 0.5, h - L);
-        mgraphics.line_to(w - 0.5, h - 0.5);
-        mgraphics.line_to(w - L, h - 0.5);
+    mgraphics.move_to(w - L, 0.5);
+    mgraphics.line_to(w - 0.5, 0.5);
+    mgraphics.line_to(w - 0.5, L);
 
-        mgraphics.move_to(L, h - 0.5);
-        mgraphics.line_to(0.5, h - 0.5);
-        mgraphics.line_to(0.5, h - L);
+    mgraphics.move_to(w - 0.5, h - L);
+    mgraphics.line_to(w - 0.5, h - 0.5);
+    mgraphics.line_to(w - L, h - 0.5);
 
-        mgraphics.stroke();
-    }
+    mgraphics.move_to(L, h - 0.5);
+    mgraphics.line_to(0.5, h - 0.5);
+    mgraphics.line_to(0.5, h - L);
 
-    // Font
-    mgraphics.select_font_face(FONT);
-    mgraphics.set_font_size(FONT_SIZE);
+    mgraphics.stroke();
+  }
 
-    // Max mgraphics font_extents:
-    // [ascent, descent, height]
-    var ext = mgraphics.font_extents();
+  // Font
+  mgraphics.select_font_face(FONT);
+  mgraphics.set_font_size(FONT_SIZE);
 
-    var ascent = ext[0];
-    var descent = ext[1];
+  // Max mgraphics font_extents:
+  // [ascent, descent, height]
+  var ext = mgraphics.font_extents();
 
-    var baseline =
-        (h - ascent - descent) / 2 + ascent;
+  var ascent = ext[0];
+  var descent = ext[1];
 
-    // State text and dimensions
-    var stateText = value ? "ON" : "OFF";
-    var textW = mgraphics.text_measure(stateText)[0];
+  var baseline = (h - ascent - descent) / 2 + ascent;
 
-    var totalW = INDICATOR_SIZE + TEXT_GAP + textW;
-    var rightX = w - PAD - totalW;
+  // State text and dimensions
+  var stateText = value ? "ON" : "OFF";
+  var textW = mgraphics.text_measure(stateText)[0];
 
-    // Label area
-    var labelX = PAD;
-    var labelMaxW = Math.max(
-        0,
-        rightX - TEXT_GAP - labelX
-    );
+  var totalW = INDICATOR_SIZE + TEXT_GAP + textW;
+  var rightX = w - PAD - totalW;
 
-    var labelText = String(label);
-    var labelW = mgraphics.text_measure(labelText)[0];
+  // Label area
+  var labelX = PAD;
+  var labelMaxW = Math.max(0, rightX - TEXT_GAP - labelX);
 
-    // Truncate only when necessary
-    if (labelW > labelMaxW) {
-        var ellipsis = "...";
-        var ellipsisW = mgraphics.text_measure(ellipsis)[0];
+  var labelText = String(label);
+  var labelW = mgraphics.text_measure(labelText)[0];
 
-        if (labelMaxW < ellipsisW) {
-            labelText = "";
-        } else {
-            while (
-                labelText.length > 0 &&
-                mgraphics.text_measure(labelText)[0] + ellipsisW > labelMaxW
-            ) {
-                labelText = labelText.substring(
-                    0,
-                    labelText.length - 1
-                );
-            }
+  // Truncate only when necessary
+  if (labelW > labelMaxW) {
+    var ellipsis = "...";
+    var ellipsisW = mgraphics.text_measure(ellipsis)[0];
 
-            labelText += ellipsis;
-        }
-    }
-
-    // Draw label
-    setCol(mixCol(COL.label, COL.labelSel, a));
-
-    mgraphics.move_to(labelX, baseline);
-    mgraphics.show_text(labelText);
-
-    // Indicator: geometrically centered
-    var indicatorY = (h - INDICATOR_SIZE) / 2;
-
-    if (value) {
-        setCol(COL.indicator);
-
-        mgraphics.rectangle(
-            rightX,
-            indicatorY,
-            INDICATOR_SIZE,
-            INDICATOR_SIZE
-        );
-
-        mgraphics.fill();
-
+    if (labelMaxW < ellipsisW) {
+      labelText = "";
     } else {
-        setCol(COL.inactive);
-        mgraphics.set_line_width(1);
+      while (
+        labelText.length > 0 &&
+        mgraphics.text_measure(labelText)[0] + ellipsisW > labelMaxW
+      ) {
+        labelText = labelText.substring(0, labelText.length - 1);
+      }
 
-        mgraphics.rectangle(
-            rightX + 0.5,
-            indicatorY + 0.5,
-            INDICATOR_SIZE - 1,
-            INDICATOR_SIZE - 1
-        );
-
-        mgraphics.stroke();
+      labelText += ellipsis;
     }
+  }
 
-    // ON / OFF
-    setCol(value ? COL.active : COL.inactive);
+  // Draw label
+  setCol(mixCol(COL.label, COL.labelSel, a));
 
-    mgraphics.move_to(
-        rightX + INDICATOR_SIZE + TEXT_GAP,
-        baseline
+  mgraphics.move_to(labelX, baseline);
+  mgraphics.show_text(labelText);
+
+  // Indicator: geometrically centered
+  var indicatorY = (h - INDICATOR_SIZE) / 2;
+
+  if (value) {
+    setCol(COL.indicator);
+
+    mgraphics.rectangle(rightX, indicatorY, INDICATOR_SIZE, INDICATOR_SIZE);
+
+    mgraphics.fill();
+  } else {
+    setCol(COL.inactive);
+    mgraphics.set_line_width(1);
+
+    mgraphics.rectangle(
+      rightX + 0.5,
+      indicatorY + 0.5,
+      INDICATOR_SIZE - 1,
+      INDICATOR_SIZE - 1,
     );
 
-    mgraphics.show_text(stateText);
+    mgraphics.stroke();
+  }
+
+  // ON / OFF
+  setCol(value ? COL.active : COL.inactive);
+
+  mgraphics.move_to(rightX + INDICATOR_SIZE + TEXT_GAP, baseline);
+
+  mgraphics.show_text(stateText);
 }
 
 // ---------- mouse ----------
 
 function onidle(x, y) {
-    if (!selected) {
-        selected = true;
-        setHover(true);
-    }
+  if (!selected) {
+    selected = true;
+    setHover(true);
+  }
 }
 
 function onidleout() {
-    if (selected) {
-        selected = false;
-        setHover(false);
-    }
+  if (selected) {
+    selected = false;
+    setHover(false);
+  }
 }
 
 function onclick(x, y) {
-    userSet(value ? 0 : 1);
+  userSet(value ? 0 : 1);
 }
 
 // ---------- focus ----------
 
 function onfocus() {
-    selected = true;
-    setHover(true);
+  selected = true;
+  setHover(true);
 }
 
 function onblur() {
-    selected = false;
-    setHover(false);
+  selected = false;
+  setHover(false);
 }

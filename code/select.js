@@ -119,6 +119,11 @@ var sendTo = null;
 var value = 0;
 var hasValue = false;
 
+// Value received (pattr / set) before the config was loaded: the items are not
+// known yet, so it cannot be normalized. It is applied as soon as the config is loaded.
+var pendingValue = null;
+var pendingSend = false;
+
 var selected = false;
 var lastX = 0;
 var lastY = 0;
@@ -158,15 +163,39 @@ function normalizeValue(v) {
   return n;
 }
 
-// ---------- config ----------
+// ---------- output ----------
 
-function loadConfig() {
-  if (!ID) return;
+function sendOut() {
+  outlet(0, "int", value);
+
+  if (sendTo && sendTo.length >= 2) {
+    messnamed(sendTo[0], sendTo[1], value);
+  } else if (sendTo && sendTo.length === 1) {
+    messnamed(sendTo[0], value);
+  }
+}
+
+// ---------- config ----------
+// The dict can be filled after this object is created (load order is not guaranteed),
+// so nothing is reported at startup. Loading is done in a deferred loadbang, with a
+// silent fallback on paint while unconfigured (e.g. object created by hand, where
+// loadbang never fires). The patch can also send "reload" once the dict is ready;
+// only that explicit call reports an error, because the dict must exist then.
+
+var configured = false;
+
+// Returns true once the config for ID has been found and applied.
+function tryLoadConfig() {
+  if (!ID) {
+    configured = true;
+    return true;
+  }
 
   try {
-    var d = new Dict(CONFIG_DICT);
-    var cfg = JSON.parse(d.stringify());
-    var list = cfg.data || [];
+    var s = new Dict(CONFIG_DICT).stringify();
+    if (!s) return false;
+
+    var list = JSON.parse(s).data || [];
 
     for (var i = 0; i < list.length; i++) {
       if (list[i].id === ID) {
@@ -176,21 +205,41 @@ function loadConfig() {
         items = c.items || [];
         sendTo = c.send || null;
 
-        if (!hasValue) {
+        if (pendingValue !== null) {
+          value = pendingValue;
+        } else if (!hasValue) {
           value = c.default !== undefined ? c.default : 0;
         }
 
         value = normalizeValue(value);
         hasValue = true;
+        configured = true;
+
+        var flush = pendingSend;
+        pendingValue = null;
+        pendingSend = false;
 
         requestRedraw();
-        return;
+
+        if (flush) sendOut();
+
+        return true;
       }
     }
-
-    error("select: id '" + ID + "' not found in dict '" + CONFIG_DICT + "'\n");
   } catch (e) {
-    error("select: could not read dict '" + CONFIG_DICT + "' (" + e + ")\n");
+    // dict not ready yet
+  }
+
+  return false;
+}
+
+function loadConfig(strict) {
+  configured = false;
+
+  if (tryLoadConfig()) return;
+
+  if (strict) {
+    error("select: id '" + ID + "' not found in dict '" + CONFIG_DICT + "'\n");
   }
 }
 
@@ -210,30 +259,25 @@ function ensureVarname() {
   } catch (e) {}
 }
 
-loadConfig();
-ensureVarname();
+// ---------- initialization ----------
+// Initialization happens in loadbang, deferred like [loadbang] -> [deferlow]:
+// the config is read once the current load pass is over, so the other objects
+// of the patch have had time to fill the dict.
+
+var DEFER_MS = 0;
 
 function loadbang() {
   ensureVarname();
-  loadConfig();
+
+  setTimeout(function () {
+    loadConfig();
+  }, DEFER_MS);
 }
 
 function reload() {
   varnameSet = false;
   ensureVarname();
-  loadConfig();
-}
-
-// ---------- output ----------
-
-function sendOut() {
-  outlet(0, "int", value);
-
-  if (sendTo && sendTo.length >= 2) {
-    messnamed(sendTo[0], sendTo[1], value);
-  } else if (sendTo && sendTo.length === 1) {
-    messnamed(sendTo[0], value);
-  }
+  loadConfig(true);
 }
 
 function userSet(v) {
@@ -256,6 +300,12 @@ function getvalueof() {
 }
 
 function setvalueof(v) {
+  if (!configured) {
+    pendingValue = Number(v);
+    pendingSend = true;
+    return;
+  }
+
   value = normalizeValue(v);
   hasValue = true;
 
@@ -274,6 +324,11 @@ function msg_float(v) {
 }
 
 function set(v) {
+  if (!configured) {
+    pendingValue = Number(v);
+    return;
+  }
+
   value = normalizeValue(v);
   hasValue = true;
   requestRedraw();
@@ -354,7 +409,11 @@ function drawTextCentered(txt, rect, color) {
 // ---------- drawing ----------
 
 function paint() {
+  if (!configured) tryLoadConfig();
   ensureVarname();
+
+  w = mgraphics.size[0];
+  h = mgraphics.size[1];
 
   var r = controlRect();
 
