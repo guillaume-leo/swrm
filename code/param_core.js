@@ -141,7 +141,8 @@ function defaultNormalize(v) {
 // Accepts "linear", "thresh 0.5", ["thresh", 0.5], "table mycurve".
 // Returns { args: [mode, arg?] | null, error: string | null }.
 function parseInterp(v) {
-  if (v === undefined || v === null || v === "") return { args: null, error: null };
+  if (v === undefined || v === null || v === "")
+    return { args: null, error: null };
 
   var a = Array.isArray(v) ? v.slice() : String(v).split(/\s+/);
 
@@ -156,7 +157,8 @@ function parseInterp(v) {
   if (INTERP_MODES.indexOf(mode) === -1) {
     return {
       args: null,
-      error: "unknown interp mode '" + a[0] + "' (" + INTERP_MODES.join(", ") + ")",
+      error:
+        "unknown interp mode '" + a[0] + "' (" + INTERP_MODES.join(", ") + ")",
     };
   }
 
@@ -187,6 +189,27 @@ function install(def, host) {
     return null;
   }
 
+  // ---------- default box size ----------
+
+  // Default size for newly created widgets.
+  // Max box.rect format: [left, top, right, bottom].
+  // Preserve existing custom dimensions.
+  try {
+    var box = host && host.box;
+
+    if (box && box.rect) {
+      var boxRect = box.rect;
+      var boxW = boxRect[2] - boxRect[0];
+      var boxH = boxRect[3] - boxRect[1];
+
+      if (boxW === 64 && boxH === 64) {
+        box.rect = [boxRect[0], boxRect[1], boxRect[0] + 250, boxRect[1] + 40];
+      }
+    }
+  } catch (e) {
+    // Box not available yet.
+  }
+
   var G = globalThis;
 
   function callHost(fnName) {
@@ -212,8 +235,7 @@ function install(def, host) {
   var value = 0;
   var hasValue = false;
 
-  // Value received before the config was loaded (pattr / set / int): applied when
-  // the config arrives, because normalize may depend on it (items, min, max...).
+  // Value received before the config was loaded.
   var pendingValue = null;
   var pendingSend = false;
 
@@ -222,9 +244,9 @@ function install(def, host) {
   var hoverTimer = null;
   var hovered = false;
 
-  var w = 100;
+  var w = 250;
   var h = 40;
-  var rect = { x: PAD, y: 0, w: 100 - PAD * 2, h: 40 };
+  var rect = { x: PAD, y: 0, w: 250 - PAD * 2, h: 40 };
   var labelRect = null;
 
   // ---------- redraw (throttled) ----------
@@ -266,7 +288,7 @@ function install(def, host) {
     function step() {
       var elapsed = new Date().getTime() - startTime;
       var t = Math.min(1, elapsed / HOVER_DURATION);
-      var ease = 1 - Math.pow(1 - t, 3); // ease out cubic
+      var ease = 1 - Math.pow(1 - t, 3);
 
       hoverAnim = start + (target - start) * ease;
       requestRedraw();
@@ -289,7 +311,6 @@ function install(def, host) {
     return v === 1 || v === true || v === "1";
   }
 
-  // Cascade: core defaults < widget defaults < dict entry.
   function buildConfig(entry) {
     var c = { send: null, invisible: 0 };
     var k;
@@ -306,12 +327,10 @@ function install(def, host) {
 
     c.id = ID;
 
-    // "absent" -> id, "" -> no label
     c.label = c.label !== undefined ? String(c.label) : ID !== null ? ID : name;
 
     c.invisible = isTrue(c.invisible) ? 1 : 0;
 
-    // send: [receiver, arg1, ...] ; a lone string is accepted
     if (typeof c.send === "string") c.send = [c.send];
     if (!Array.isArray(c.send) || c.send.length === 0) c.send = null;
 
@@ -319,7 +338,6 @@ function install(def, host) {
 
     if (c.default === undefined) c.default = 0;
 
-    // pattrstorage interpolation: dict > widget default > none (pattrstorage default)
     var ip = parseInterp(c.interp);
 
     if (ip.error) error(name + ": " + ip.error + "\n");
@@ -335,22 +353,15 @@ function install(def, host) {
 
   var varnameSet = false;
 
-  // Scripting name = id, or empty when invisible (so pattr/pattrstorage skip it).
   function ensureVarname() {
     if (varnameSet || ID === null || !configured) return;
 
     try {
       host.box.varname = cfg.invisible ? "" : ID;
       varnameSet = true;
-    } catch (e) {
-      // object not ready yet, retried on next paint
-    }
+    } catch (e) {}
   }
 
-  // Tells the pattrstorage how to interpolate this parameter. Invisible widgets
-  // (empty varname) are not pattr clients, so there is nothing to configure.
-  // strict: report a missing pattrstorage (only for the explicit "interp" message,
-  // at load time it may simply not exist yet).
   function sendInterp(strict) {
     if (!configured || ID === null || !cfg.interp || cfg.invisible) return;
 
@@ -362,7 +373,12 @@ function install(def, host) {
 
     if (!storage) {
       if (strict === true) {
-        error(name + ": pattrstorage '" + STORAGE_NAME + "' not found in this patcher\n");
+        error(
+          name +
+            ": pattrstorage '" +
+            STORAGE_NAME +
+            "' not found in this patcher\n",
+        );
       }
       return;
     }
@@ -404,9 +420,6 @@ function install(def, host) {
     if (flush) sendOut();
   }
 
-  // The dict can be filled after the object is created, so nothing is reported at
-  // startup: loading is deferred (loadbang) with a silent retry on paint.
-  // Returns true once the config has been found and applied.
   function tryLoadConfig() {
     if (ID === null) {
       applyConfig(null);
@@ -428,9 +441,7 @@ function install(def, host) {
           }
         }
       }
-    } catch (e) {
-      // dict not ready yet
-    }
+    } catch (e) {}
 
     if (entry === null) return false;
 
@@ -444,7 +455,9 @@ function install(def, host) {
     if (tryLoadConfig()) return;
 
     if (strict) {
-      error(name + ": id '" + ID + "' not found in dict '" + CONFIG_DICT + "'\n");
+      error(
+        name + ": id '" + ID + "' not found in dict '" + CONFIG_DICT + "'\n",
+      );
     }
   }
 
@@ -456,7 +469,6 @@ function install(def, host) {
     var s = cfg && cfg.send;
 
     if (s) {
-      // flat list: receiver, extra args..., value
       var args = [s[0]].concat(s.slice(1), [value]);
       messnamed.apply(null, args);
     }
@@ -464,7 +476,6 @@ function install(def, host) {
 
   // ---------- value ----------
 
-  // o.output / o.notify / o.onlyIfChanged / o.external / o.source
   function applyValue(v, o) {
     var next = normalize(v);
 
@@ -480,8 +491,6 @@ function install(def, host) {
     requestRedraw();
   }
 
-  // Value coming from outside (patch / pattr). Before the config is loaded it is
-  // kept raw and applied once the items / min / max... are known.
   function external(v, source, output, notify) {
     if (!configured) {
       pendingValue = Number(v);
@@ -497,7 +506,7 @@ function install(def, host) {
     });
   }
 
-  // ---------- context handed to the widget hooks ----------
+  // ---------- context handed to widget hooks ----------
 
   var ctx = {
     get value() {
@@ -521,11 +530,9 @@ function install(def, host) {
     get h() {
       return h;
     },
-    // user change: normalize, output (only if changed), notify pattr, redraw
     set: function (v) {
       applyValue(v, { output: true, notify: true, onlyIfChanged: true });
     },
-    // normalize + redraw, no output
     setSilent: function (v) {
       applyValue(v, {});
     },
@@ -616,7 +623,6 @@ function install(def, host) {
     w = mgraphics.size[0];
     h = mgraphics.size[1];
 
-    // background
     setCol(theme.bg);
     mgraphics.rectangle(0, 0, w, h);
     mgraphics.fill();
@@ -628,16 +634,19 @@ function install(def, host) {
 
     layout();
 
-    // label
     if (labelRect) {
       var txt = truncate(cfg.label, labelRect.w);
 
       if (txt !== "") {
-        drawText(txt, labelRect.x, labelRect, mixCol(theme.muted, theme.ink, hoverAnim));
+        drawText(
+          txt,
+          labelRect.x,
+          labelRect,
+          mixCol(theme.muted, theme.ink, hoverAnim),
+        );
       }
     }
 
-    // control
     def.drawControl(mgraphics, rect, ctx);
   }
 
@@ -707,18 +716,20 @@ function install(def, host) {
     loadConfig(true);
   }
 
-  // ---------- registration on the global scope (what Max looks for) ----------
+  // ---------- registration on the global scope ----------
 
   G.paint = paint;
   G.loadbang = loadbang;
   G.reload = reload;
+
   G.interp = function () {
-    sendInterp(true); // re-send the interpolation mode to the pattrstorage
+    sendInterp(true);
   };
 
   G.msg_int = function (v) {
     external(v, "msg", true, true);
   };
+
   G.msg_float = G.msg_int;
 
   G.set = function (v) {
@@ -743,16 +754,12 @@ function install(def, host) {
   G.onblur = onblur;
   G.onresize = onresize;
 
-  // Interaction handlers are installed only when the widget declares them, so Max
-  // does not capture wheel / keyboard events for widgets that do not use them.
   if (def.onClick) {
     G.onclick = function (x, y) {
       def.onClick(x, y, ctx, eventMods(arguments, 2));
     };
   }
 
-  // Max already sends onclick for each click of a double-click, so ondblclick is
-  // ignored unless the widget explicitly declares onDblClick.
   if (def.onDblClick) {
     G.ondblclick = function (x, y) {
       def.onDblClick(x, y, ctx, eventMods(arguments, 2));

@@ -9,9 +9,64 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 0.0, 26.0, 1487.0, 869.0 ],
+        "rect": [ 0.0, 26.0, 1852.0, 869.0 ],
         "showontab": 1,
         "boxes": [
+            {
+                "box": {
+                    "id": "obj-5",
+                    "maxclass": "newobj",
+                    "numinlets": 4,
+                    "numoutlets": 4,
+                    "outlettype": [ "", "", "", "" ],
+                    "patching_rect": [ 294.0, 118.0, 826.0, 22.0 ],
+                    "text": "route seed morph deviation"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-4",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 832.0, 185.0, 87.0, 22.0 ],
+                    "text": "prepend select"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-3",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 563.0, 185.0, 87.0, 22.0 ],
+                    "text": "prepend select"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-2",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 294.0, 185.0, 87.0, 22.0 ],
+                    "text": "prepend select"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-1",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 294.0, 42.0, 42.0, 22.0 ],
+                    "text": "r rules"
+                }
+            },
             {
                 "box": {
                     "comment": "",
@@ -41,7 +96,7 @@
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 558.0, 372.0, 96.0, 22.0 ],
+                    "patching_rect": [ 563.0, 372.0, 96.0, 22.0 ],
                     "text": "prepend morphs"
                 }
             },
@@ -120,7 +175,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 558.0, 224.0, 85.0, 22.0 ],
+                    "patching_rect": [ 563.0, 224.0, 85.0, 22.0 ],
                     "text": "0 1 2 3 4 5 6 7"
                 }
             },
@@ -130,7 +185,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 737.0, 226.0, 43.0, 20.0 ],
+                    "patching_rect": [ 742.0, 226.0, 43.0, 20.0 ],
                     "text": "morph"
                 }
             },
@@ -144,7 +199,7 @@
                     "orientation": 0,
                     "outlettype": [ "", "" ],
                     "parameter_enable": 0,
-                    "patching_rect": [ 558.0, 248.0, 222.0, 84.0 ],
+                    "patching_rect": [ 563.0, 248.0, 222.0, 84.0 ],
                     "setminmax": [ 0.0, 7.0 ],
                     "size": 8,
                     "spacing": 5
@@ -195,6 +250,18 @@
         "lines": [
             {
                 "patchline": {
+                    "destination": [ "obj-5", 0 ],
+                    "source": [ "obj-1", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-65", 0 ],
+                    "source": [ "obj-2", 0 ]
+                }
+            },
+            {
+                "patchline": {
                     "destination": [ "obj-35", 0 ],
                     "order": 0,
                     "source": [ "obj-29", 0 ]
@@ -205,6 +272,12 @@
                     "destination": [ "obj-7", 0 ],
                     "order": 1,
                     "source": [ "obj-29", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-44", 0 ],
+                    "source": [ "obj-3", 0 ]
                 }
             },
             {
@@ -223,6 +296,12 @@
                 "patchline": {
                     "destination": [ "obj-29", 0 ],
                     "source": [ "obj-32", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-47", 0 ],
+                    "source": [ "obj-4", 0 ]
                 }
             },
             {
@@ -247,6 +326,24 @@
                 "patchline": {
                     "destination": [ "obj-32", 0 ],
                     "source": [ "obj-47", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-2", 0 ],
+                    "source": [ "obj-5", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-3", 0 ],
+                    "source": [ "obj-5", 1 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-4", 0 ],
+                    "source": [ "obj-5", 2 ]
                 }
             },
             {

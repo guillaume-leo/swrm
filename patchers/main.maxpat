@@ -9,17 +9,39 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 34.0, 77.0, 1484.0, 921.0 ],
+        "rect": [ 995.0, 85.0, 890.0, 396.0 ],
         "showontab": 1,
         "boxes": [
             {
                 "box": {
-                    "id": "obj-44",
+                    "id": "obj-18",
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 273.0, 896.0, 32.0, 22.0 ],
-                    "text": "print"
+                    "patching_rect": [ 109.0, 895.0, 37.0, 22.0 ],
+                    "text": "s test"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-16",
+                    "maxclass": "newobj",
+                    "numinlets": 2,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "" ],
+                    "patching_rect": [ 336.0, 871.0, 92.0, 22.0 ],
+                    "text": "route n_cohorts"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-5",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 336.0, 811.0, 34.0, 22.0 ],
+                    "text": "r sim"
                 }
             },
             {
@@ -165,9 +187,1264 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 1484.0, 869.0 ],
+                        "rect": [ 995.0, 111.0, 890.0, 370.0 ],
                         "showontab": 1,
                         "boxes": [
+                            {
+                                "box": {
+                                    "id": "obj-75",
+                                    "maxclass": "button",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "bang" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 688.0, 178.0, 24.0, 24.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-12",
+                                    "maxclass": "newobj",
+                                    "numinlets": 0,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 688.0, 146.0, 51.0, 22.0 ],
+                                    "text": "r render"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontface": 0,
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0,
+                                    "id": "obj-73",
+                                    "maxclass": "jit.fpsgui",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "" ],
+                                    "patching_rect": [ 688.0, 206.0, 80.0, 36.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 886.7469879518072, 227.710843373494, 80.0, 36.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontface": 1,
+                                    "fontname": "Fira Mono",
+                                    "fontsize": 18.0,
+                                    "id": "obj-72",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 17.0, 209.0, 87.0, 28.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 17.0, 209.0, 87.0, 28.0 ],
+                                    "text": "FORCES",
+                                    "textcolor": [ 0.34901960784313724, 0.34901960784313724, 0.34901960784313724, 1.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontface": 1,
+                                    "fontname": "Fira Mono",
+                                    "fontsize": 18.0,
+                                    "id": "obj-71",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 17.0, 572.0, 87.0, 28.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 17.0, 464.0, 87.0, 28.0 ],
+                                    "text": "RULES",
+                                    "textcolor": [ 0.34901960784313724, 0.34901960784313724, 0.34901960784313724, 1.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontface": 1,
+                                    "fontname": "Fira Mono",
+                                    "fontsize": 13.0,
+                                    "id": "obj-70",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 555.0, 692.0, 49.0, 22.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 555.0, 584.0, 49.0, 22.0 ],
+                                    "text": "MORPH"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-69",
+                                    "jsarguments": [ "rules_morph_8" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 555.0, 1014.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 555.0, 906.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_morph_8"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-68",
+                                    "jsarguments": [ "rules_morph_7" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 555.0, 972.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 555.0, 864.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_morph_7"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-67",
+                                    "jsarguments": [ "rules_morph_6" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 555.0, 930.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 555.0, 822.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_morph_6"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-66",
+                                    "jsarguments": [ "rules_morph_5" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 555.0, 888.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 555.0, 780.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_morph_5"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-65",
+                                    "jsarguments": [ "rules_morph_4" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 555.0, 846.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 555.0, 738.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_morph_4"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-64",
+                                    "jsarguments": [ "rules_morph_3" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 555.0, 804.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 555.0, 696.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_morph_3"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-63",
+                                    "jsarguments": [ "rules_morph_2" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 555.0, 762.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 555.0, 654.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_morph_2"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-62",
+                                    "jsarguments": [ "rules_morph_1" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 555.0, 720.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 555.0, 612.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_morph_1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontface": 1,
+                                    "fontname": "Fira Mono",
+                                    "fontsize": 13.0,
+                                    "id": "obj-61",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 303.0, 692.0, 41.0, 22.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 51.0, 584.0, 41.0, 22.0 ],
+                                    "text": "SEED"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-60",
+                                    "jsarguments": [ "rules_seed_8" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 303.0, 1014.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 51.0, 906.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_seed_8"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-39",
+                                    "jsarguments": [ "rules_seed_7" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 303.0, 972.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 51.0, 864.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_seed_7"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-24",
+                                    "jsarguments": [ "rules_seed_6" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 303.0, 930.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 51.0, 822.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_seed_6"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-19",
+                                    "jsarguments": [ "rules_seed_5" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 303.0, 888.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 51.0, 780.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_seed_5"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-18",
+                                    "jsarguments": [ "rules_seed_4" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 303.0, 846.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 51.0, 738.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_seed_4"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-17",
+                                    "jsarguments": [ "rules_seed_3" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 303.0, 804.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 51.0, 696.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_seed_3"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-16",
+                                    "jsarguments": [ "rules_seed_2" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 303.0, 762.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 51.0, 654.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_seed_2"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-15",
+                                    "jsarguments": [ "rules_seed_1" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 303.0, 720.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 51.0, 612.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_seed_1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontface": 1,
+                                    "fontname": "Fira Mono",
+                                    "fontsize": 13.0,
+                                    "id": "obj-59",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 20.0, 1023.0, 26.0, 22.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 20.0, 915.0, 26.0, 22.0 ],
+                                    "text": "8"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontface": 1,
+                                    "fontname": "Fira Mono",
+                                    "fontsize": 13.0,
+                                    "id": "obj-58",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 20.0, 981.0, 26.0, 22.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 20.0, 873.0, 26.0, 22.0 ],
+                                    "text": "7"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontface": 1,
+                                    "fontname": "Fira Mono",
+                                    "fontsize": 13.0,
+                                    "id": "obj-57",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 20.0, 939.0, 26.0, 22.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 20.0, 831.0, 26.0, 22.0 ],
+                                    "text": "6"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontface": 1,
+                                    "fontname": "Fira Mono",
+                                    "fontsize": 13.0,
+                                    "id": "obj-56",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 20.0, 897.0, 26.0, 22.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 20.0, 789.0, 26.0, 22.0 ],
+                                    "text": "5"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontface": 1,
+                                    "fontname": "Fira Mono",
+                                    "fontsize": 13.0,
+                                    "id": "obj-55",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 20.0, 855.0, 26.0, 22.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 20.0, 747.0, 26.0, 22.0 ],
+                                    "text": "4"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontface": 1,
+                                    "fontname": "Fira Mono",
+                                    "fontsize": 13.0,
+                                    "id": "obj-53",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 20.0, 813.0, 26.0, 22.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 20.0, 705.0, 26.0, 22.0 ],
+                                    "text": "3"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontface": 1,
+                                    "fontname": "Fira Mono",
+                                    "fontsize": 13.0,
+                                    "id": "obj-52",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 20.0, 771.0, 26.0, 22.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 20.0, 663.0, 26.0, 22.0 ],
+                                    "text": "2"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-51",
+                                    "jsarguments": [ "rules_deviation_8" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 51.0, 1014.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 303.0, 906.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_deviation_8"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-50",
+                                    "jsarguments": [ "rules_deviation_7" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 51.0, 972.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 303.0, 864.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_deviation_7"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-49",
+                                    "jsarguments": [ "rules_deviation_6" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 51.0, 930.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 303.0, 822.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_deviation_6"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-48",
+                                    "jsarguments": [ "rules_deviation_5" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 51.0, 888.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 303.0, 780.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_deviation_5"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-47",
+                                    "jsarguments": [ "rules_deviation_4" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 51.0, 846.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 303.0, 738.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_deviation_4"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-45",
+                                    "jsarguments": [ "rules_deviation_3" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 51.0, 804.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 303.0, 696.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_deviation_3"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-44",
+                                    "jsarguments": [ "rules_deviation_2" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 51.0, 762.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 303.0, 654.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_deviation_2"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-43",
+                                    "jsarguments": [ "rules_deviation_1" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 51.0, 720.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 303.0, 612.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "rules_deviation_1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-42",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 486.0, 1345.0, 150.0, 20.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_toggle.js",
+                                    "id": "obj-37",
+                                    "jsarguments": [ "enable_tf" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 541.0, 89.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 541.0, 89.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_toggle.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    }
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_toggle.js",
+                                    "id": "obj-35",
+                                    "jsarguments": [ "enable_global" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 541.0, 47.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 541.0, 47.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_toggle.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    }
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_select.js",
+                                    "id": "obj-34",
+                                    "jsarguments": [ "boundary_mode" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 591.0, 318.0, 150.0, 61.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 591.0, 318.0, 150.0, 61.0 ],
+                                    "textfile": {
+                                        "filename": "param_select.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "boundary_mode"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-33",
+                                    "jsarguments": [ "drag_power" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 269.0, 334.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 269.0, 334.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "drag_power"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-32",
+                                    "jsarguments": [ "strafe_power" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 269.0, 292.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 269.0, 292.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "strafe_power"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-31",
+                                    "jsarguments": [ "lateral_force" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 17.0, 334.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 17.0, 334.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "lateral_force"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-30",
+                                    "jsarguments": [ "axial_force" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 17.0, 292.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 17.0, 292.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "axial_force"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-29",
+                                    "jsarguments": [ "global_force_mult" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 17.0, 250.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 17.0, 250.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "global_force_mult"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-28",
+                                    "jsarguments": [ "sensor_distance" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 17.0, 137.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 17.0, 137.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "sensor_distance"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-27",
+                                    "jsarguments": [ "sensor_angle" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 17.0, 95.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 17.0, 95.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "sensor_angle"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-26",
+                                    "jsarguments": [ "sensor_gain" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 17.0, 53.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 17.0, 53.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "sensor_gain"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-25",
+                                    "jsarguments": [ "mutation" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 303.0, 615.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 303.0, 518.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "mutation"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-22",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 4,
+                                    "outlettype": [ "", "", "", "" ],
+                                    "patching_rect": [ 833.0, 232.0, 56.0, 22.0 ],
+                                    "restore": {
+                                        "axial_force": [ 0 ],
+                                        "boundary_mode": [ 1 ],
+                                        "drag_power": [ 0 ],
+                                        "global_force_mult": [ 0.26315789473684204 ],
+                                        "lateral_force": [ 1.80937941325722 ],
+                                        "mutation": [ 0.6092195092992111 ],
+                                        "n_cohorts": [ 1 ],
+                                        "rules_deviation_1": [ -1.056334132866445 ],
+                                        "rules_deviation_2": [ 1.4399977648701086 ],
+                                        "rules_deviation_3": [ -0.5146902827138045 ],
+                                        "rules_deviation_4": [ 0 ],
+                                        "rules_deviation_5": [ 0.07597760995708457 ],
+                                        "rules_deviation_6": [ 0 ],
+                                        "rules_deviation_7": [ 0 ],
+                                        "rules_deviation_8": [ 0 ],
+                                        "rules_morph_1": [ 0.4947156534252003 ],
+                                        "rules_morph_2": [ 0.23923388225321798 ],
+                                        "rules_morph_3": [ 2 ],
+                                        "rules_morph_4": [ 3 ],
+                                        "rules_morph_5": [ 4 ],
+                                        "rules_morph_6": [ 5 ],
+                                        "rules_morph_7": [ 6 ],
+                                        "rules_morph_8": [ 7 ],
+                                        "rules_seed_1": [ 325 ],
+                                        "rules_seed_2": [ 23 ],
+                                        "rules_seed_3": [ 17 ],
+                                        "rules_seed_4": [ 17 ],
+                                        "rules_seed_5": [ 17 ],
+                                        "rules_seed_6": [ 39 ],
+                                        "rules_seed_7": [ 17 ],
+                                        "rules_seed_8": [ 17 ],
+                                        "sensor_angle": [ 0.026300255127016753 ],
+                                        "sensor_distance": [ 1 ],
+                                        "sensor_gain": [ 6.309111947505283 ],
+                                        "strafe_power": [ 4.445093390718241 ]
+                                    },
+                                    "restore_extra": {
+                                        "axial_force": {
+                                            "id": "obj-30"
+                                        },
+                                        "boundary_mode": {
+                                            "id": "obj-34"
+                                        },
+                                        "drag_power": {
+                                            "id": "obj-33"
+                                        },
+                                        "global_force_mult": {
+                                            "id": "obj-29"
+                                        },
+                                        "lateral_force": {
+                                            "id": "obj-31"
+                                        },
+                                        "mutation": {
+                                            "id": "obj-25"
+                                        },
+                                        "n_cohorts": {
+                                            "id": "obj-20"
+                                        },
+                                        "rules_deviation_1": {
+                                            "id": "obj-43"
+                                        },
+                                        "rules_deviation_2": {
+                                            "id": "obj-44"
+                                        },
+                                        "rules_deviation_3": {
+                                            "id": "obj-45"
+                                        },
+                                        "rules_deviation_4": {
+                                            "id": "obj-47"
+                                        },
+                                        "rules_deviation_5": {
+                                            "id": "obj-48"
+                                        },
+                                        "rules_deviation_6": {
+                                            "id": "obj-49"
+                                        },
+                                        "rules_deviation_7": {
+                                            "id": "obj-50"
+                                        },
+                                        "rules_deviation_8": {
+                                            "id": "obj-51"
+                                        },
+                                        "rules_morph_1": {
+                                            "id": "obj-62"
+                                        },
+                                        "rules_morph_2": {
+                                            "id": "obj-63"
+                                        },
+                                        "rules_morph_3": {
+                                            "id": "obj-64"
+                                        },
+                                        "rules_morph_4": {
+                                            "id": "obj-65"
+                                        },
+                                        "rules_morph_5": {
+                                            "id": "obj-66"
+                                        },
+                                        "rules_morph_6": {
+                                            "id": "obj-67"
+                                        },
+                                        "rules_morph_7": {
+                                            "id": "obj-68"
+                                        },
+                                        "rules_morph_8": {
+                                            "id": "obj-69"
+                                        },
+                                        "rules_seed_1": {
+                                            "id": "obj-15"
+                                        },
+                                        "rules_seed_2": {
+                                            "id": "obj-16"
+                                        },
+                                        "rules_seed_3": {
+                                            "id": "obj-17"
+                                        },
+                                        "rules_seed_4": {
+                                            "id": "obj-18"
+                                        },
+                                        "rules_seed_5": {
+                                            "id": "obj-19"
+                                        },
+                                        "rules_seed_6": {
+                                            "id": "obj-24"
+                                        },
+                                        "rules_seed_7": {
+                                            "id": "obj-39"
+                                        },
+                                        "rules_seed_8": {
+                                            "id": "obj-60"
+                                        },
+                                        "sensor_angle": {
+                                            "id": "obj-27"
+                                        },
+                                        "sensor_distance": {
+                                            "id": "obj-28"
+                                        },
+                                        "sensor_gain": {
+                                            "id": "obj-26"
+                                        },
+                                        "strafe_power": {
+                                            "id": "obj-32"
+                                        }
+                                    },
+                                    "text": "autopattr",
+                                    "varname": "u156001854"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "embed": 0,
+                                    "filename": "param_slider.js",
+                                    "id": "obj-20",
+                                    "jsarguments": [ "n_cohorts" ],
+                                    "maxclass": "v8ui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 51.0, 615.0, 250.0, 40.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 51.0, 518.0, 250.0, 40.0 ],
+                                    "textfile": {
+                                        "filename": "param_slider.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    },
+                                    "varname": "n_cohorts"
+                                }
+                            },
                             {
                                 "box": {
                                     "id": "obj-13",
@@ -210,9 +1487,9 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 38.0, 193.0, 87.0, 28.0 ],
+                                    "patching_rect": [ 17.0, 18.0, 87.0, 28.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 13.0, 10.0, 87.0, 28.0 ],
+                                    "presentation_rect": [ 17.0, 18.0, 87.0, 28.0 ],
                                     "text": "SENSORS",
                                     "textcolor": [ 0.34901960784313724, 0.34901960784313724, 0.34901960784313724, 1.0 ]
                                 }
@@ -227,9 +1504,9 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "jit_matrix", "" ],
-                                    "patching_rect": [ 647.0, 780.0, 209.0, 174.0 ],
+                                    "patching_rect": [ 1002.0, 329.0, 209.0, 174.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 988.0, 743.0, 209.0, 174.0 ],
+                                    "presentation_rect": [ 807.0, 612.0, 402.0, 334.0 ],
                                     "pwinoutlettype": 0,
                                     "stereo": 0,
                                     "sync": 1
@@ -242,38 +1519,37 @@
                                     "numinlets": 0,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 647.0, 746.0, 81.0, 22.0 ],
+                                    "patching_rect": [ 1002.0, 295.0, 81.0, 22.0 ],
                                     "text": "r rules_matrix"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontface": 0,
-                                    "fontname": "Fira Mono",
-                                    "fontsize": 18.5,
-                                    "id": "obj-38",
-                                    "linecount": 8,
-                                    "maxclass": "comment",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 370.0, 775.0, 31.0, 184.0 ],
-                                    "presentation": 1,
-                                    "presentation_linecount": 8,
-                                    "presentation_rect": [ 711.0, 738.0, 31.0, 184.0 ],
-                                    "text": "1 2 3 4 5 6 7 8"
                                 }
                             },
                             {
                                 "box": {
                                     "fontface": 1,
                                     "fontname": "Fira Mono",
+                                    "fontsize": 13.0,
+                                    "id": "obj-38",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 20.0, 729.0, 26.0, 22.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 20.0, 621.0, 26.0, 22.0 ],
+                                    "text": "1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontface": 1,
+                                    "fontname": "Fira Mono",
+                                    "fontsize": 13.0,
                                     "id": "obj-36",
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 406.0, 755.0, 75.0, 21.0 ],
+                                    "patching_rect": [ 51.0, 692.0, 81.0, 22.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 747.0, 718.0, 75.0, 21.0 ],
+                                    "presentation_rect": [ 303.0, 584.0, 81.0, 22.0 ],
                                     "text": "DEVIATION"
                                 }
                             },
@@ -316,7 +1592,7 @@
                                     "id": "obj-2",
                                     "interp": {
                                         "boundary_mode": [ 2, 0.5 ],
-                                        "n_cohorts": [ 2, 0.8 ]
+                                        "n_cohorts": [ 2, 0.9 ]
                                     },
                                     "maxclass": "newobj",
                                     "numinlets": 1,
@@ -324,13 +1600,13 @@
                                     "outlettype": [ "" ],
                                     "patching_rect": [ 833.0, 204.0, 73.0, 22.0 ],
                                     "saved_object_attributes": {
-                                        "client_rect": [ 100, 134, 483, 496 ],
+                                        "client_rect": [ 1, 65, 959, 997 ],
                                         "parameter_enable": 0,
                                         "parameter_mappable": 0,
                                         "storage_rect": [ 583, 69, 1034, 197 ]
                                     },
                                     "text": "pattrstorage",
-                                    "varname": "pattrstorage"
+                                    "varname": "u160000400"
                                 }
                             },
                             {
@@ -348,29 +1624,15 @@
                                     },
                                     "text": "dict params params.json"
                                 }
-                            },
-                            {
-                                "box": {
-                                    "code": "{\r\n    \"data\": [\r\n        {\r\n            \"id\": \"n_cohorts\",\r\n            \"label\": \"nb of cohorts\",\r\n            \"min\": 1,\r\n            \"max\": 8,\r\n            \"interp\": [ \"thresh\", 0.8 ],\r\n            \"send\": [ \"sim\", \"n_cohorts\" ]\r\n        },\r\n        {\r\n            \"id\": \"mutation\",\r\n            \"label\": \"mutation\",\r\n            \"min\": 0,\r\n            \"max\": 5,\r\n            \"send\": [ \"sim\", \"mutation\" ]\r\n        },\r\n        {\r\n            \"id\": \"sensor_gain\",\r\n            \"label\": \"gain\",\r\n            \"min\": 0,\r\n            \"max\": 50,\r\n            \"send\": [ \"sim\", \"sensor_gain\" ]\r\n        },\r\n        {\r\n            \"id\": \"sensor_angle\",\r\n            \"label\": \"angle\",\r\n            \"min\": 0,\r\n            \"max\": 1.57,\r\n            \"send\": [ \"sim\", \"sensor_angle\" ]\r\n        },\r\n        {\r\n            \"id\": \"sensor_distance\",\r\n            \"label\": \"distance\",\r\n            \"min\": 0,\r\n            \"max\": 5,\r\n            \"send\": [ \"sim\", \"sensor_distance\" ]\r\n        },\r\n        {\r\n            \"id\": \"global_force_mult\",\r\n            \"label\": \"global force\",\r\n            \"min\": 0,\r\n            \"max\": 5,\r\n            \"send\": [ \"sim\", \"global_force_mult\" ]\r\n        },\r\n        {\r\n            \"id\": \"axial_force\",\r\n            \"label\": \"axial\",\r\n            \"min\": 0,\r\n            \"max\": 5,\r\n            \"send\": [ \"sim\", \"axial_force\" ]\r\n        },\r\n        {\r\n            \"id\": \"lateral_force\",\r\n            \"label\": \"lateral\",\r\n            \"min\": 0,\r\n            \"max\": 5,\r\n            \"send\": [ \"sim\", \"lateral_force\" ]\r\n        },\r\n        {\r\n            \"id\": \"strafe_power\",\r\n            \"label\": \"strafe\",\r\n            \"min\": 0,\r\n            \"max\": 5,\r\n            \"send\": [ \"sim\", \"strafe_power\" ]\r\n        },\r\n        {\r\n            \"id\": \"drag\",\r\n            \"label\": \"drag\",\r\n            \"min\": 0,\r\n            \"max\": 1,\r\n            \"send\": [ \"sim\", \"drag\" ]\r\n        },\r\n        {\r\n            \"id\": \"hazard_rate\",\r\n            \"label\": \"respawn\",\r\n            \"min\": 0,\r\n            \"max\": 1,\r\n            \"send\": [ \"sim\", \"hazard_rate\" ]\r\n        },\r\n        {\r\n            \"id\": \"boundary_mode\",\r\n            \"label\": \"bounds behavior\",\r\n            \"min\": 0,\r\n            \"max\": 3,\r\n            \"items\": [ \"wrap\", \"bounce\" ],\r\n            \"send\": [ \"sim\", \"boundary_mode\" ],\r\n            \"default\": 1\r\n        },\r\n        {\r\n            \"id\": \"enable_global\",\r\n            \"label\": \"enable\",\r\n            \"min\": 0,\r\n            \"max\": 1,\r\n            \"send\": [ \"global\", \"enable_global\" ],\r\n            \"invisible\": 1\r\n        },\r\n        {\r\n            \"id\": \"enable_tf\",\r\n            \"label\": \"enable tf\",\r\n            \"min\": 0,\r\n            \"max\": 1,\r\n            \"send\": [ \"global\", \"enable_tf\" ],\r\n            \"invisible\": 1\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_1\",\r\n            \"label\": \"\",\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 1 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_2\",\r\n            \"label\": \"\",\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 2 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_3\",\r\n            \"label\": \"\",\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 3 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_4\",\r\n            \"label\": \"\",\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 4 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_5\",\r\n            \"label\": \"\",\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 5 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_6\",\r\n            \"label\": \"\",\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 6 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_7\",\r\n            \"label\": \"\",\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 7 ]\r\n        },\r\n        {\r\n            \"id\": \"rules_deviation_8\",\r\n            \"label\": \"\",\r\n            \"min\": -1.5,\r\n            \"max\": 1.5,\r\n            \"default\": 0,\r\n            \"send\": [ \"rules\", \"deviation\", 8 ]\r\n        }\r\n    ]\r\n}",
-                                    "fontface": 0,
-                                    "fontname": "<Monospaced>",
-                                    "fontsize": 12.0,
-                                    "id": "obj-3",
-                                    "maxclass": "dict.codebox",
-                                    "numinlets": 2,
-                                    "numoutlets": 5,
-                                    "outlettype": [ "dictionary", "", "", "", "" ],
-                                    "patching_rect": [ 1008.0, 166.0, 348.0, 597.0 ],
-                                    "saved_object_attributes": {
-                                        "legacy": 0,
-                                        "name": "params",
-                                        "parameter_enable": 0,
-                                        "parameter_mappable": 0
-                                    }
-                                }
                             }
                         ],
                         "lines": [
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-75", 0 ],
+                                    "source": [ "obj-12", 0 ]
+                                }
+                            },
                             {
                                 "patchline": {
                                     "destination": [ "obj-2", 0 ],
@@ -387,6 +1649,12 @@
                                 "patchline": {
                                     "destination": [ "obj-41", 0 ],
                                     "source": [ "obj-40", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-73", 0 ],
+                                    "source": [ "obj-75", 0 ]
                                 }
                             },
                             {
@@ -442,28 +1710,6 @@
                     "outlettype": [ "int", "", "", "int" ],
                     "patching_rect": [ 14.0, 749.0, 61.0, 22.0 ],
                     "text": "counter"
-                }
-            },
-            {
-                "box": {
-                    "id": "obj-56",
-                    "maxclass": "number",
-                    "numinlets": 1,
-                    "numoutlets": 2,
-                    "outlettype": [ "", "bang" ],
-                    "parameter_enable": 0,
-                    "patching_rect": [ 476.5, 664.0, 50.0, 22.0 ]
-                }
-            },
-            {
-                "box": {
-                    "id": "obj-69",
-                    "maxclass": "message",
-                    "numinlets": 2,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 476.5, 698.0, 78.0, 22.0 ],
-                    "text": "n_cohorts $1"
                 }
             },
             {
@@ -1403,6 +2649,12 @@
             },
             {
                 "patchline": {
+                    "destination": [ "obj-75", 0 ],
+                    "source": [ "obj-16", 0 ]
+                }
+            },
+            {
+                "patchline": {
                     "destination": [ "obj-34", 0 ],
                     "source": [ "obj-165", 0 ]
                 }
@@ -1496,14 +2748,14 @@
             },
             {
                 "patchline": {
-                    "destination": [ "obj-2", 0 ],
+                    "destination": [ "obj-18", 0 ],
                     "order": 1,
                     "source": [ "obj-30", 0 ]
                 }
             },
             {
                 "patchline": {
-                    "destination": [ "obj-44", 0 ],
+                    "destination": [ "obj-2", 0 ],
                     "order": 0,
                     "source": [ "obj-30", 0 ]
                 }
@@ -1608,6 +2860,20 @@
             },
             {
                 "patchline": {
+                    "destination": [ "obj-16", 0 ],
+                    "order": 0,
+                    "source": [ "obj-5", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-30", 0 ],
+                    "order": 1,
+                    "source": [ "obj-5", 0 ]
+                }
+            },
+            {
+                "patchline": {
                     "destination": [ "obj-38", 0 ],
                     "order": 1,
                     "source": [ "obj-50", 0 ]
@@ -1618,20 +2884,6 @@
                     "destination": [ "obj-60", 0 ],
                     "order": 0,
                     "source": [ "obj-50", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-69", 0 ],
-                    "order": 0,
-                    "source": [ "obj-56", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-75", 0 ],
-                    "order": 1,
-                    "source": [ "obj-56", 0 ]
                 }
             },
             {
@@ -1686,12 +2938,6 @@
                 "patchline": {
                     "destination": [ "obj-50", 0 ],
                     "source": [ "obj-68", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-30", 0 ],
-                    "source": [ "obj-69", 0 ]
                 }
             },
             {

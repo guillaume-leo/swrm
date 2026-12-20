@@ -5,7 +5,8 @@
             "label": "nb of cohorts",
             "min": 1,
             "max": 8,
-            "interp": ["thresh", 0.8],
+            "interp": ["thresh", 0.9],
+            "is_int": 1,
             "send": ["sim", "n_cohorts"]
         },
         {
@@ -65,11 +66,11 @@
             "send": ["sim", "strafe_power"]
         },
         {
-            "id": "drag",
+            "id": "drag_power",
             "label": "drag",
             "min": 0,
             "max": 1,
-            "send": ["sim", "drag"]
+            "send": ["sim", "drag_power"]
         },
         {
             "id": "hazard_rate",
@@ -166,6 +167,150 @@
             "max": 1.5,
             "default": 0,
             "send": ["rules", "deviation", 8]
+        },
+        {
+            "id": "rules_morph_1",
+            "label": "",
+            "min": 0,
+            "max": 7,
+            "default": 0,
+            "send": ["rules", "morph", 1]
+        },
+        {
+            "id": "rules_morph_2",
+            "label": "",
+            "min": 0,
+            "max": 7,
+            "default": 1,
+            "send": ["rules", "morph", 2]
+        },
+        {
+            "id": "rules_morph_3",
+            "label": "",
+            "min": 0,
+            "max": 7,
+            "default": 2,
+            "send": ["rules", "morph", 3]
+        },
+        {
+            "id": "rules_morph_4",
+            "label": "",
+            "min": 0,
+            "max": 7,
+            "default": 3,
+            "send": ["rules", "morph", 4]
+        },
+        {
+            "id": "rules_morph_5",
+            "label": "",
+            "min": 0,
+            "max": 7,
+            "default": 4,
+            "send": ["rules", "morph", 5]
+        },
+        {
+            "id": "rules_morph_6",
+            "label": "",
+            "min": 0,
+            "max": 7,
+            "default": 5,
+            "send": ["rules", "morph", 6]
+        },
+        {
+            "id": "rules_morph_7",
+            "label": "",
+            "min": 0,
+            "max": 7,
+            "default": 6,
+            "send": ["rules", "morph", 7]
+        },
+        {
+            "id": "rules_morph_8",
+            "label": "",
+            "min": 0,
+            "max": 7,
+            "default": 7,
+            "send": ["rules", "morph", 8]
+        },
+        {
+            "id": "rules_seed_1",
+            "label": "",
+            "min": 0,
+            "max": 999,
+            "default": 0,
+            "is_int": 1,
+            "interp": ["off"],
+            "send": ["rules", "seed", 1]
+        },
+        {
+            "id": "rules_seed_2",
+            "label": "",
+            "min": 0,
+            "max": 999,
+            "default": 0,
+            "is_int": 1,
+            "interp": ["off"],
+            "send": ["rules", "seed", 2]
+        },
+        {
+            "id": "rules_seed_3",
+            "label": "",
+            "min": 0,
+            "max": 999,
+            "default": 0,
+            "is_int": 1,
+            "interp": ["off"],
+            "send": ["rules", "seed", 3]
+        },
+        {
+            "id": "rules_seed_4",
+            "label": "",
+            "min": 0,
+            "max": 999,
+            "default": 0,
+            "is_int": 1,
+            "interp": ["off"],
+            "send": ["rules", "seed", 4]
+        },
+        {
+            "id": "rules_seed_5",
+            "label": "",
+            "min": 0,
+            "max": 999,
+            "default": 0,
+            "is_int": 1,
+            "interp": ["off"],
+            "send": ["rules", "seed", 5]
+        },
+        {
+            "id": "rules_seed_6",
+            "label": "",
+            "min": 0,
+            "max": 999,
+            "default": 0,
+            "is_int": 1,
+            "interp": ["off"],
+            "send": ["rules", "seed", 6]
+        },
+        {
+            "id": "rules_seed_7",
+            "label": "",
+            "min": 0,
+            "max": 999,
+            "default": 0,
+            "is_int": 1,
+            "interp": ["off"],
+            "send": ["rules", "seed", 7]
+        },
+        {
+            "id": "rules_seed_8",
+            "label": "",
+            "min": 0,
+            "max": 999,
+            "default": 0,
+            "is_int": 1,
+            "interp": ["off"],
+            "send": ["rules", "seed", 8]
         }
     ]
 }
