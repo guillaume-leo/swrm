@@ -25,6 +25,10 @@
             "s_toggle.maxpat": {
                 "kind": "patcher",
                 "local": 1
+            },
+            "test.maxpat": {
+                "kind": "patcher",
+                "local": 1
             }
         },
         "media": {
@@ -58,6 +62,18 @@
             }
         },
         "code": {
+            "param_core.js": {
+                "kind": "javascript",
+                "local": 1
+            },
+            "param_slider.js": {
+                "kind": "javascript",
+                "local": 1
+            },
+            "param_toggle.js": {
+                "kind": "javascript",
+                "local": 1
+            },
             "select.js": {
                 "kind": "javascript",
                 "local": 1
@@ -81,6 +97,14 @@
             "mesh.shader.jxs": {
                 "kind": "shader",
                 "local": 1
+            },
+            "param_select.js": {
+                "kind": "javascript",
+                "local": 1
+            },
+            "param_dropdown.js": {
+                "kind": "javascript",
+                "local": 1
             }
         },
         "data": {
@@ -97,7 +121,7 @@
     "hideprojectwindow": 0,
     "includepackages": 0,
     "layout": {    },
-    "modificationdate": 3880558869,
+    "modificationdate": 3880603868,
     "name": "swrm",
     "readonly": 0,
     "searchpath": {    },
@@ -107,7 +131,6 @@
     "viewmode": 0,
     "viewrect": [ 65.0, 234.0, 300.0, 474.0 ],
     "category_disclosure": {
-        "media": 0,
-        "code": 0
+        "media": 0
     }
 }
